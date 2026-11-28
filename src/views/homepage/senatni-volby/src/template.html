@@ -14,7 +14,7 @@
 		
 		<p-loader :rule="election" reserve="100px">
 			<template v-if="election">
-				<p-columns column-width="15em">
+				<p-columns>
 					<!-- <div v-for="(obvod, index) in [].concat(election.list[0].$dotcene, {OBVOD: null, NAZEV: '- obvod neznámý'})"></div> -->
 					<div v-for="(obvod, index) in election.list[0].$dotcene">
 						<!-- <div class="p-offset balanced reverse"> -->
@@ -101,7 +101,7 @@
 	</template>
 
 	<p-area class="highlight shadow">
-		<p-columns class="_2_4">
+		<p-columns class="_10 _r">
 			<div v-for="(obvod, index) in enums.obvody.filter(x => x.id % 3 === 1)" class="p-offset balanced smaller">
 				<span class="smallest dimm wib w2 pr075 text-right keep">{{ obvod.id }} </span>
 				<router-link :to="'/volby/senatni-volby/181/obvod/' + obvod.id" class="strong">{{ obvod.name }}</router-link>

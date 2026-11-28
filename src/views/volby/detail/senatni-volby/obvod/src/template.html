@@ -45,9 +45,9 @@
 						<p-block headline="Media a tiskové zprávy" :open="current.status < 3" class="mw50 ma">
 							<p-loader :rule="news" reserve="450px">
 								<div v-if="news" class="smaller">
-									<p-columns class="_2_4">
+									<p-columns class="_20">
 										<template v-for="(item, index) in newsmedia">
-											<div v-if="index < 8" class="mw20 ma">
+											<div v-if="index < 8">
 												<p-area :borderColor="item.type === 'pr' ? 'var(--blue44)' : null">
 													<div>
 														<p-link class="strong" :href="item.source">{{ item.value }}</p-link>

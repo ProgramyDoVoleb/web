@@ -5,7 +5,7 @@
 			<p-block headline="Volby" anchor="Volby" :level="1" :hide="true">
 
 				<p-block headline="Opakování senátních voleb" subheadline="v obvodu 51 · Žďár nad Sázavou">
-					<p class="lead">Rozhodnutím <p-link href="https://www.irozhlas.cz/zpravy-domov/soud-zrusil-senatni-volby-na-zdarsku-vyhovel-cernemu-ktery-se-nedostal-do_2611181511_mst">soudu</p-link> se bude kompletně opakovat <router-link to="/volby/senatni-volby/173/obvod/51">volba</router-link> od prvního kola, se všemi původně registrovanými kandidáty. Všech pět kandidátů se již vyjádřilo ke své účasti: Všichni mají zájem do voleb jít.</p>
+					<p class="lead">Rozhodnutím <p-link href="https://www.irozhlas.cz/zpravy-domov/soud-zrusil-senatni-volby-na-zdarsku-vyhovel-cernemu-ktery-se-nedostal-do_2611181511_mst">soudu</p-link> se budou opakovat <router-link to="/volby/senatni-volby/173/obvod/51">volby</router-link> od prvního kola, se všemi původně registrovanými kandidáty. Všech pět kandidátů se již vyjádřilo ke své účasti: Všichni mají zájem do voleb jít.</p>
 
 					<div class="mw20 ma mt-2 mb2">
 						<p-area class="strong smallest red text-center">
@@ -47,7 +47,7 @@
 				</p-block>
 
 				<p-block headline="Výsledky voleb '26" class="mw40 ma">
-					<p-columns>
+					<p-grid class="_15">
 						<div>
 							<p-area class="highlight shadow" icon="komunalni-volby">
 								<div class="p-offset reverse">
@@ -118,7 +118,7 @@
 								</div>
 							</p-area>
 						</div>
-					</p-columns>
+					</p-grid>
 					
 				</p-block>
 
@@ -164,7 +164,7 @@
 												<p-area class="primary">
 													<strong>O kom se mluví, kdo sbírá podpisy?</strong>
 													<div class="p-line"></div>
-													<p-columns class="_2_4">
+													<p-columns class="_vg05">
 														<div v-for="cand in election.$kandidati">
 															<!-- <p-area class="highlight shadow"> -->
 																<router-link :to="'/volby/prezidentske-volby/' + cand.volby + '/kandidat/' + cand.id" class="strong">
@@ -281,7 +281,7 @@
 						<p class="lead">Pokud byste se chtěli podívat na zapojení strany v následujících volbách, minulé výsledky, přehled koalic, zjistit důležité odkazy nebo přehled krajských organizací.</p>
 						<p-loader :rule="parties">
 							<div v-if="parties">
-								<p-grid class="_3 _tiny ma mw60">								
+								<p-grid class="_8 ma mw60">								
 									<div v-for="(item, index) in parties.list">
 										<p-area>
 											<div class="text-center">
@@ -325,14 +325,14 @@
 								</div>
 							</div>
 							<div class="p-line"></div>
-							<p-columns class="_small _2_4 smaller">
+							<p-columns class="_12 _r smaller">
 								<div v-for="(town, index) in sortBy([].concat(enums.towns.regional, enums.towns.other), 'name', null, true)">
 									<router-link :to="'/obec/' + town.num">
 										{{ town.name }}
 									</router-link>	
 								</div>
 							</p-columns>
-							<div class="p-line"></div>
+							<div class="p-line mt1"></div>
 							<search-town></search-town>
 						</p-area>
 					</p-block>

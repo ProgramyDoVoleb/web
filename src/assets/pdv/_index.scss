@@ -1,4 +1,5 @@
 @import "./gap.scss";
+@import "./column.scss";
 @import "./grid.scss";
 @import "./line.scss";
 @import "./list.scss";
@@ -6,21 +7,6 @@
 @import "./offset.scss";
 @import "./split.scss";
 @import "./wsw.scss";
-
-.p-columns---container > div {
-	break-inside: avoid;
-	margin-bottom: .75em;
-}
-
-.p-columns._narrow .p-columns---container > div {
-	break-inside: avoid;
-	margin-bottom: .25em;
-}
-
-.p-columns---container > div > * {
-	padding-top: 0;
-	margin-top: 0;
-}
 
 .dark img {
 	&[src*="volby"],

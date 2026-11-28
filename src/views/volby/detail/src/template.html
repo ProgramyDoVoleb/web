@@ -29,7 +29,7 @@
 								<div v-if="news" class="smaller">
 									<p-columns>
 										<template v-for="(item, index) in newsmedia">
-											<div class="mw20 ma">
+											<div>
 												<p-area :borderColor="item.label === 'news' ? 'var(--blue44)' : null">
 													<div>
 														<p-link class="strong" :href="item.source">{{ item.value }}</p-link>
