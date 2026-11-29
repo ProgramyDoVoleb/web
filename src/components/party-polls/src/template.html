@@ -1,7 +1,7 @@
 <div class="party-polls" :class="{'p-block _empty': data && data.entries.length === 0}">
 		<p-loader :rule="data">
 			<div v-if="data && data.entries.length > 0">
-				<p-block headline="Volební průzkumy" class="mb3">
+				
 					<div v-if="useFrom" class="smaller">
 						Od <button class="inline" @click="_from = from">{{ date(from) }}</button> nebo od <button class="inline" @click="_from = '2021-09-01'">voleb 2021</button>
 						<div class="p-gap _2"></div>
@@ -42,34 +42,37 @@
 							</p-list>
 						</div>
 					</div>
-					<div class="p-gap"></div>
-					<p-collapsible label="Přehled průzkumů">
-						<table class="smaller">
-							<thead>
-								<tr>
-									<th>datum</th>
-									<th>agentura, název</th>
-									<th class="text-right">výsledek</th>
-								</tr>
-							</thead>
-							<tbody>
-								<tr v-for="(poll, index) in data.polls.filter(x => election ? election === x.volby : true).filter(x => data.entries.find(y => y.poll === x.id))">
-										<td class="">{{ date(poll.datum, 4) }}</td>
-										<td>
-											<router-link :to="'/volebni-pruzkumy/' + poll.id">{{ poll.agency }}</router-link>  
-											 
-											<span class="dimm smallest keep">{{ poll.title }}</span>
-										</td>
-										<td class="text-right">{{ number(data.entries.find(y => y.poll === poll.id).value, 1) }} %</td>
-								</tr>
-							</tbody>
-						</table>
-					</p-collapsible>
-				</p-block>
-			</div>
-			<div v-if="data && data.entries.length === 0">
-				<span class="p-headline---label" data-label="Volební průzkum"></span>
-				<h3 class="p-headline---component"></h3>
+					<div class="mt4 mw40 ma">
+						<p-area class="highlight shadow">
+
+							<p-collapsible label="Přehled průzkumů" borderless="1" icon="results">
+							<!-- <div class="mw40 ma"> -->
+
+								<table class="smaller">
+									<thead>
+										<tr>
+											<th>datum</th>
+											<th>agentura, název</th>
+											<th class="text-right">výsledek</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr v-for="(poll, index) in data.polls.filter(x => election ? election === x.volby : true).filter(x => data.entries.find(y => y.poll === x.id))">
+												<td class="">{{ date(poll.datum, 4) }}</td>
+												<td>
+													<router-link :to="'/volebni-pruzkumy/' + poll.id">{{ poll.agency }}</router-link>  
+													 
+													<span class="dimm smallest keep">{{ poll.title }}</span>
+												</td>
+												<td class="text-right">{{ number(data.entries.find(y => y.poll === poll.id).value, 1) }} %</td>
+										</tr>
+									</tbody>
+								</table>
+							<!-- </div> -->
+							</p-collapsible>
+						</p-area>
+					</div>
+				
 			</div>
 		</p-loader>
 </div>

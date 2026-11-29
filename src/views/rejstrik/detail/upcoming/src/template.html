@@ -1,7 +1,7 @@
 <div class="party-election-detail">
 	<p-loader :rule="data">
 		<div v-if="data">
-			<p-block headline="V nadcházejících volbách" v-if="data.list" anchor="Výhledově">
+			<!-- <p-block headline="V nadcházejících volbách" v-if="data.list" anchor="Výhledově"> -->
 				<template v-for="(election, index) in data.list">
 						<p-collapsible :logo="cdn + 'icon/' + enums.elections.find(x => x.key === election.$volby.typ).hash + '.svg'" :label="enums.elections.find(x => x.key === election.$volby.typ).name" :status="election.$volby.datum_label || election.$volby.cirka || date(election.$volby.datum)">
 							<p-area>
@@ -139,7 +139,7 @@
 							<div class="p-gap"></div>
 						</p-collapsible>
 				</template>
-			</p-block>
+			<!-- </p-block> -->
 			<template v-if="!data.list">
 				<em class="dimm smaller">Zatím není známá informace, že by šli do některých následujících voleb.</em>
 			</template>

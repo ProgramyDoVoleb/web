@@ -1,7 +1,7 @@
 import {useData} from '@/stores/data';
 import { useCore, cdn } from '@/stores/core';
 import { useEnums } from '@/stores/enums';
-import {url, date, number, truncate, con, type, domain} from '@/pdv/helpers';
+import {url, date, number, truncate, con, type, domain, sortBy, unique} from '@/pdv/helpers';
 import {colorByItem, logoByItem} from '@/pdv/helpers';
 import {ga, ge} from '@/pdv/analytics';
 import NewsItem from '@/components/news-item/do.vue'
@@ -151,6 +151,8 @@ export default {
 		domain,
 		colorByItem,
 		logoByItem,
+		sortBy,
+		unique,
 		statsGraph: function (list, label) {
 			var arr = [];
 

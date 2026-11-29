@@ -19,7 +19,7 @@ export default {
 			_from: this.from,
 			chartOptions: {
 				chart: {
-					height: 350,
+					height: 450,
 					type: 'line',
 					zoom: {
 					  type: 'x',
