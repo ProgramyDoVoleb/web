@@ -38,11 +38,11 @@
 							</p-list>				
 						</template>
 						<template v-if="elections && nearest.extra.find(x => x.typ === 'SENAT')">
-							<h3>Mimořádné senátní volby</h3>
+							<h3 class="quando text-center">Mimořádné senátní volby</h3>
 							<p-list class="invisible">
 								<div v-for="extra in nearest.extra.filter(x => x.typ === 'SENAT')">
 									<p-area icon="senatni-volby">
-										<router-link :to="'/volby/senatni-volby/' + extra.id">{{ date(extra.datum) }}</router-link>
+										<router-link class="strong" :to="'/volby/senatni-volby/' + extra.id">{{ extra.datum ? (extra.datum_label || date(extra.datum)) : extra.cirka }}</router-link>
 										<div class="smaller">
 											<p-lang :value="String(extra.dotcene).split(',').length" :end="['', 'V jednom obvodu', 'Ve %% obvodech', 'V %% obvodech']"></p-lang>:
 											<p-list-linear>
@@ -58,11 +58,11 @@
 							</p-list>
 						</template>
 						<template v-if="elections && nearest.extra.find(x => x.typ === 'KV')">
-							<h3>Mimořádné komunální volby</h3>
+							<h3 class="quando text-center">Mimořádné komunální volby</h3>
 							<p-list class="invisible">
 								<div v-for="extra in sortBy(nearest.extra.filter(x => x.typ === 'KV'), 'datum', null, true)">
 									<p-area icon="komunalni-volby">
-										<router-link :to="'/volby/komunalni-volby/' + extra.id">{{ date(extra.datum) }}</router-link> 
+										<router-link class="strong" :to="'/volby/komunalni-volby/' + extra.id">{{ date(extra.datum) }}</router-link> 
 										<div class="smaller">
 											<p-lang :value="extra.$dotcene.length" :end="['', 'V jedné obce', 'Ve %% obcích', 'V %% obcích']"></p-lang>:
 											<p-list-linear>
@@ -179,7 +179,7 @@
 								Kraje:
 							</h3>
 							<p-area>
-								<p-columns class="_tight">
+								<p-columns class="_12 _r">
 									<div v-for="(region, index) in enums.regions">
 										<router-link v-if="index === 0" to="/obec/554782" class="red strong">Praha</router-link>
 										<router-link v-else :to="'/kraj/' + (index + 1)" class="strong">{{ region }}</router-link>
@@ -211,7 +211,7 @@
 								<p-collapsible label="Seznam obvodů" class="" :skip="w > 1000" :open="w > 1000" :class="{mt1: w > 1000}" :borderless="true">
 									<p-loader :rule="elections">
 										<div v-if="elections">
-											<p-columns class="_tight">
+											<p-columns class="_12 _r">
 												<div v-for="obv in sortBy(elections.cis.obvody, !!senatSortByNumber ? 'OBVOD' : 'NAZEV', null, !senatSortByNumber)">
 													<span class="tiny dimm _w2" :class="{red: obv.OBVOD % 3 === 1}">{{ obv.OBVOD }}</span>
 													<router-link :to="'/obvod/' + obv.OBVOD" :class="{strong: obv.OBVOD % 3 === 1}">
@@ -237,7 +237,7 @@
 								Jednotlivé obce
 							</h3>
 							<p-area>							
-								<p-columns class="_tight">
+								<p-columns class="_12 _r">
 
 								<div v-for="(town, index) in enums.towns.capital">
 									<router-link :to="'/obec/' + town.num" :class="{'strong red': index === 0}">

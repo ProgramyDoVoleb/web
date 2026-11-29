@@ -162,7 +162,7 @@
 						<h4 class="mb05">
 							<router-link :to="'/volby/senatni-volby/' + id" class="is-span">Přehled obvodů</router-link>:
 						</h4>
-						<p-columns class="_tight">
+						<p-columns class="_tight _l">
 							<div v-for="(reg, inr) in data.list[0].$dotcene">							
 								<router-link :to="'/volby/senatni-volby/' + id + '/obvod/' + reg.OBVOD">{{ reg.OBVOD }} &middot; {{ reg.NAZEV }}</router-link>								
 							</div>

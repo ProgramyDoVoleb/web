@@ -74,8 +74,8 @@ export default {
 			if (!this.elections) return null;
 
 			var regular = this.elections.list.filter(x => x.datum && x.datum > today && x.radne === 1);
-			var outlook = this.elections.list.filter(x => !x.datum);
-			var extra = this.elections.list.filter(x => x.datum && x.datum > today && x.radne === 0);
+			var outlook = this.elections.list.filter(x => !x.datum && x.radne === 1);
+			var extra = this.elections.list.filter(x => (!x.datum || x.datum > today) && x.radne === 0);
 
 			return {regular: regular ? regular[regular.length - 1] : null, outlook: outlook ? outlook[0] : null, extra: extra ? extra[extra.length - 1] : null}
 		},

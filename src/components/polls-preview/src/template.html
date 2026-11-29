@@ -8,7 +8,7 @@
 					<div class="smaller" v-if="poll.from">od {{ date(poll.from, 2) }} do {{ date(poll.to, 2) }}</div>
 				</div>								
 				<div class="p-gap"></div>
-				<component :is="both ? 'p-grid' : 'div'" class="p-grid---1-2 p-grid---gap-2">
+				<component :is="both ? 'p-grid' : 'div'" class="_1_2 _g2 _r">
 					<div v-if="showMandates || both" class="_r">
 						<election-simulation-imperiali-2021 :defined="defined" :hide="true" :tickDefined="1" @update="setMandates"></election-simulation-imperiali-2021>
 						<graph-mandates :mandates="mandates" :selected="selected"></graph-mandates>

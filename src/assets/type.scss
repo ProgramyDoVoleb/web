@@ -194,10 +194,10 @@ h3.nom2 {
 }
 
 .reset {
-  font-size: initial;
-  line-height: initial;
-  font-weight: initial;
-  text-align: initial;
+  font-size: 1.6rem;
+  line-height: 1.5;
+  font-weight: 400;
+  text-align: left;
 
   html:not(.dark) {
     color: initial;

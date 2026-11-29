@@ -23,7 +23,7 @@
 									</template>
 									<template v-if="(day.log.length > 0 && day.log.find(x => x.data.find(y => ['priority', 'answer', 'program'].indexOf(y.type) > -1 && y.action != 'ignore'))) || (day.fullprogram && day.fullprogram.length > 0)">
 										<div class="smallest red strong text-center">Nepřehlédněte</div>
-										<p-columns column-width="15em">
+										<p-columns class="_15">
 											<template v-for="item in day.fullprogram">
 												<div>
 													<p-area class="shadow highlight">														
@@ -225,7 +225,7 @@
 									</template>
 									<template v-if="day.events.length > 0">
 										<div class="smallest dimm strong text-center">Události a akce</div>
-										<p-columns class="mw40 ma" column-width="15em">
+										<p-columns class="mw40 ma _15">
 											<div v-for="event in day.events" class="pb05">
 												<p-area class="highlight">
 													<event-item :item="event" :party="event.$node" :data="event" bod="1" short="1" class="column short"></event-item>
@@ -236,8 +236,8 @@
 									<template v-if="day.media.length > 0">
 										<div class="smallest dimm strong text-center">Články a rozhovory</div>
 										<div class="mw60 ma">
-											<p-columns class="_noGap">
-												<div v-for="item in day.media" class="mw20 ma">
+											<p-columns class="_20">
+												<div v-for="item in day.media">
 													<p-area class="smaller">
 														<div class="smallest dimm mb05" v-if="item.node.OBVOD">obvod {{ item.node.OBVOD }} &middot; {{ enums.obvody.find(x => x.id === item.node.OBVOD).name }}</div>
 														<div class="smallest dimm mb05" v-if="item.node.NAZEVZAST">{{ item.node.NAZEVZAST }}</div>
@@ -324,7 +324,7 @@
 									<template v-if="day.auto.length > 0">
 										<div class="smallest green strong text-center">Nově v přehledu</div>
 										<div>
-											<p-columns class="smaller" column-width="20em">
+											<p-columns class="smaller _20">
 												<div v-for="party in unique(day.auto.filter(x => x.content && (!x.focus || x.focus < 500000) && (x.$relates && !x.$relates.find(y => y.volby < 0))), 'content')">
 													<!-- <p-area> -->
 														<strong>{{ party }}</strong>

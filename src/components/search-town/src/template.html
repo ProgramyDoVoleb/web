@@ -6,48 +6,49 @@
 		<p-loader :rule="list">
 			<div v-if="list && query">
 				<p-area :class="{'_empty': results.primary.length === 0 && results.secondary.length === 0}">
-					<p-list>
-						<div v-if="results.primary.length > 0">
-							<p-columns class="p-columns---tight">
-								<div v-for="(item, index) in results.primary">
-									<div>
-										<component :is="link ? 'router-link' : 'button'" :to="link + item.obec" class="strong inline" @click="() =>cb ? click(item) : null">{{ item.NAZEVZAST }}</component>
-										<div class="smallest dimm">okres {{ list.cis.okresy.find(x => x.numnuts === item.OKRES).nazev }}</div>
+					<div class="pb2">
+						<p-list class="_2">
+							<div v-if="results.primary.length > 0">
+								<p-columns class="_10_15 _r _l">
+									<div v-for="(item, index) in results.primary">
+										<div>
+											<component :is="link ? 'router-link' : 'button'" :to="link + item.obec" class="strong inline" @click="() =>cb ? click(item) : null">{{ item.NAZEVZAST }}</component>
+											<div class="smallest dimm">okres {{ list.cis.okresy.find(x => x.numnuts === item.OKRES).nazev }}</div>
+										</div>
 									</div>
-								</div>
-							</p-columns>
-						</div>
-						<div v-if="results.intown.length > 0">
-							<strong class="smallest">Jako část obce</strong>
-							<p-columns class="p-columns---tight">
-								
-								<div v-for="(item, index) in results.intown">
-									<div>
-										<component :is="link ? 'router-link' : 'button'" :to="link + item.obec" class="strong inline" @click="() =>cb ? click(item) : null">{{ item.NAZEVZAST }}</component>
-										<div class="smallest dimm">okres {{ list.cis.okresy.find(x => x.numnuts === item.OKRES).nazev }}</div>
+								</p-columns>
+							</div>
+							<div v-if="results.intown.length > 0">
+								<strong class="smallest">Jako část obce</strong>
+								<p-columns class="_10_15 _r _l">
+									
+									<div v-for="(item, index) in results.intown">
+										<div>
+											<component :is="link ? 'router-link' : 'button'" :to="link + item.obec" class="strong inline" @click="() =>cb ? click(item) : null">{{ item.NAZEVZAST }}</component>
+											<div class="smallest dimm">okres {{ list.cis.okresy.find(x => x.numnuts === item.OKRES).nazev }}</div>
+										</div>
 									</div>
-								</div>
-							</p-columns>
-						</div>
-						<div v-if="results.secondary.length > 0">
-							<strong class="smallest">V názvu</strong>
-							<p-columns class="p-columns---tight">
-								
-								<div v-for="(item, index) in results.secondary">
-									<div>
-										<component :is="link ? 'router-link' : 'button'" :to="link + item.obec" class="strong inline" @click="() =>cb ? click(item) : null">{{ item.NAZEVZAST }}</component>										
-										<div class="smallest dimm">okres {{ list.cis.okresy.find(x => x.numnuts === item.OKRES).nazev }}</div>
+								</p-columns>
+							</div>
+							<div v-if="results.secondary.length > 0">
+								<strong class="smallest">V názvu</strong>
+								<p-columns class="_10_15 _r _l">									
+									<div v-for="(item, index) in results.secondary">
+										<div>
+											<component :is="link ? 'router-link' : 'button'" :to="link + item.obec" class="strong inline" @click="() =>cb ? click(item) : null">{{ item.NAZEVZAST }}</component>										
+											<div class="smallest dimm">okres {{ list.cis.okresy.find(x => x.numnuts === item.OKRES).nazev }}</div>
+										</div>
 									</div>
-								</div>
-							</p-columns>
-						</div>
-						<div v-if="results.primary.length === 0 && results.secondary.length === 0 && query.length < 3">
-							<i class="dimm smallest">Moc výsledků, upřesněte prosím</i>
-						</div>
-						<div v-if="results.primary.length === 0 && results.secondary.length === 0 && query.length > 2">
-							<i class="dimm smallest">Nic nenalezeno</i>
-						</div>
-					</p-list>
+								</p-columns>
+							</div>
+							<div v-if="results.primary.length === 0 && results.secondary.length === 0 && query.length < 3">
+								<i class="dimm smallest">Moc výsledků, upřesněte prosím</i>
+							</div>
+							<div v-if="results.primary.length === 0 && results.secondary.length === 0 && query.length > 2">
+								<i class="dimm smallest">Nic nenalezeno</i>
+							</div>
+						</p-list>
+					</div>
 				</p-area>
 			</div>
 		</p-loader>

@@ -5,15 +5,15 @@
 				<p-block headline="Poslední průzkumy" :hide="true" class="mw60 ma">
 					<p-loader :rule="pollsQuick">
 						<div v-if="pollsQuick">
-							<div class="text-center">
-								<p-area class="inline smallest">
+							<div class="text-center mb2">
+								<p-area class="inline smallest highlight shadow">
 									<p-list-linear>
 										<span>Řadit podle <button class="inline" @click="sortByMid = true" :class="{'strong green': sortByMid === true}">doby sběru</button></span>
 										<span><button class="inline" @click="sortByMid = false" :class="{'strong green': sortByMid === false}">dne zveřejnění</button></span>
 									</p-list-linear>
 								</p-area>
 							</div>
-							<p-grid class="p-grid---1-2 mt1">
+							<p-grid>
 								<template v-for="(poll, index) in pollsQuick.list">
 									<div>
 										<p-area>
@@ -36,7 +36,7 @@
 				<p-block headline="Poll of Polls" subheadline="Vážený průměr stran a hnutí" class="mw60 ma">
 					<p-loader :rule="polls">
 						<div v-if="polls">
-							<p-area>
+							<p-area class="highlight shadow" padding="2em">
 								<poll-of-polls :polls="polls.list.filter(x => x.pollofpolls === 1)"></poll-of-polls>
 							</p-area>
 						</div>

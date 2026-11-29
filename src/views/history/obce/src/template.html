@@ -1,9 +1,11 @@
 <div class="layout-homepage">
-	<p-layout-divided>
-		<template #main>
-			<p-block headline="Vyhledávání obcí" :level="1">
+	<p-layout-simple>
+			<p-block headline="Vyhledávání obcí" :level="1" class="mw60 ma">
 				<search-town link="/obec/"></search-town>
-				<div class="p-gap_3"></div>
+				<div class="mt3 text-center">
+					<p-icon icon="komunalni-volby" size="6em"></p-icon>
+				</div>
+
 				<p-block headline="Největší města">
 					<div v-for="(town, index) in enums.towns.capital" class="p-list---invisible-spacing p-list---invisible-spacing-skip">
 						<router-link :to="'/obec/' + town.num" :class="{'strong red': index === 0}">
@@ -11,45 +13,25 @@
 						</router-link>	
 					</div>
 					<h5>Krajská města</h5>
-					<div class="columns-4">
+					<p-columns class="_12 _r _vg0">
 						
 						<div v-for="(town, index) in enums.towns.regional" class="p-list---invisible-spacing">
 							<router-link :to="'/obec/' + town.num">
 								{{ town.name }}
 							</router-link>	
 						</div>
-					</div>
+					</p-columns>
 					<h5>Další města</h5>
-					<div class="columns-4">
+					<p-columns class="_12 _r _vg0">
 						
 						<div v-for="(town, index) in enums.towns.other" class="p-list---invisible-spacing">
 							<router-link :to="'/obec/' + town.num">
 								{{ town.name }}
 							</router-link>	
 						</div>
-					</div>
+					</p-columns>
 				</p-block>
 			</p-block>
 			
-		</template>
-		<template #anchors>
-			<p-logo :data="{logo: cdn + 'el/pdv-26.svg'}" :size="'12rem'"></p-logo>
-			<div class="p-gap"></div>
-			<p-anchors></p-anchors>
-		</template>
-		<template #aside>
-			<strong>Rychle</strong>
-			<div class="p-gap"></div>
-			<div v-for="(town, index) in enums.towns.capital" class="p-list---invisible-spacing p-list---invisible-spacing-skip smaller">
-				<router-link :to="'/obec/' + town.num" :class="{'strong red': index === 0}">
-					{{ town.name }}
-				</router-link>	
-			</div>
-			<div v-for="(town, index) in enums.towns.regional" class="p-list---invisible-spacing smaller">
-				<router-link :to="'/obec/' + town.num">
-					{{ town.name }}
-				</router-link>	
-			</div>
-		</template>
-	</p-layout-divided>
+	</p-layout-simple>
 </div>

@@ -1,7 +1,7 @@
 <div class="layout-imperiali" :class="{hide}">
 	<p-loader :rule="parties && tick">
 		<div v-if="parties">
-			<p-block headline="Rychlý přepočet" :hide="true">
+			<p-block headline="Rychlý přepočet" :hide="true" class="mw80 ma">
 				<p-area>
 					<div class="graph-split">
 						<div>
@@ -63,13 +63,13 @@
 					<h3 v-if="selectedElectionID === 4">Nastavení účasti</h3>
 					<h4 class="text-center">Celorepubliková účast</h4>
 					<div class="text-center">
-						<p-area class="inline strong">
+						<p-area class="inline strong highlight shadow">
 							{{ attendanceCommon }} %
 						</p-area>
 					</div>
 					<h4 class="text-center">Účast v krajích</h4>
 					<p-area class="mw80 ma">
-						<p-columns class="_4">
+						<p-columns class="_15 _r _vg0">
 							<template v-for="(region, index) in enums.regions">
 								<div>
 									<p-box-group>
@@ -93,7 +93,7 @@
 					<h3 class="text-center">Rezervované mandáty</h3>
 				</template>
 				<p-area class="highlight mw80 ma" >
-					<p-columns class="_4">
+					<p-columns class="_15 _r">
 						<div v-for="(region, index) in enums.regions">
 							<p-box-group>
 								<p-box :block="true">
@@ -216,7 +216,7 @@
 				<p class="lead">
 					Nejprve se v každém kraji vezme součet hlasů pro strany, které postoupily, a vydělí se počtem přidělených mandátů plus 2.
 				</p>
-				<p-columns class="_4">
+				<p-columns class="_20">
 					<div v-for="(region, index) in enums.regions">
 						<p-area>
 							<strong>{{ region }}</strong>

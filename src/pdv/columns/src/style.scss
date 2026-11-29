@@ -56,6 +56,40 @@
 		column-width: calc(10em - 1em);
 	}
 
+}
+
+._10_12 {
+
+	& > .__c {
+		column-width: calc(10em - 1em);
+	}
+
+	@container (min-width: 24em) {
+		& > .__c {
+			column-width: calc(12em - 1em);
+		}	
+	}
+
+}
+
+._10_15 {
+
+	& > .__c {
+		column-width: calc(10em - 1em);
+	}
+
+	@container (min-width: 30em) {
+		& > .__c {
+			column-width: calc(15em - 1em);
+		}	
+	}
+
+}
+
+._10, 
+._10_12,
+._10_15 {
+
 	& > .__c {max-width: 20em;}
 	& > .__c:has(> :nth-child(3)) {max-width: 30em;}
 	& > .__c:has(> :nth-child(4)) {max-width: 40em;}
@@ -137,6 +171,11 @@
 
 }
 
-._r .__c {
+._r > .__c {
 	column-rule: var(--border);
+}
+
+._l > .__c {
+	margin-left: 0 !important;
+	margin-right: auto;
 }

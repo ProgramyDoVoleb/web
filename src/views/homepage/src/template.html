@@ -5,7 +5,7 @@
 			<p-block headline="Volby" anchor="Volby" :level="1" :hide="true">
 
 				<p-block headline="Opakování senátních voleb" subheadline="v obvodu 51 · Žďár nad Sázavou">
-					<p class="lead">Rozhodnutím <p-link href="https://www.irozhlas.cz/zpravy-domov/soud-zrusil-senatni-volby-na-zdarsku-vyhovel-cernemu-ktery-se-nedostal-do_2611181511_mst">soudu</p-link> se budou opakovat <router-link to="/volby/senatni-volby/173/obvod/51">volby</router-link> od prvního kola, se všemi původně registrovanými kandidáty. Všech pět kandidátů se již vyjádřilo ke své účasti: Všichni mají zájem do voleb jít.</p>
+					<p class="lead">Rozhodnutím <p-link href="https://www.irozhlas.cz/zpravy-domov/soud-zrusil-senatni-volby-na-zdarsku-vyhovel-cernemu-ktery-se-nedostal-do_2611181511_mst">soudu</p-link> se budou opakovat <router-link to="/volby/senatni-volby/173/obvod/51">volby</router-link> od prvního kola, se všemi původně registrovanými kandidáty. Všech pět kandidátů potvrdilo, že se voleb zúčastní.</p>
 
 					<div class="mw20 ma mt-2 mb2">
 						<p-area class="strong smallest red text-center">
@@ -99,7 +99,7 @@
 											<template #content>
 												<strong>Vyberte obvod</strong>
 												<div class="mt1">
-													<p-columns class="squeeze smaller">
+													<p-columns class="_10 _r smaller">
 														<div v-for="obvod in enums.obvody.filter(x => x.id % 3 === 0)">
 															<div class="p-offset balanced">
 																<div class="smallest dimm">
@@ -316,25 +316,26 @@
 					</p-block>
 					<p-block logo="results" headline="Volby v obcích">
 						<p class="lead">Přehled všech voleb, které se konaly v&nbsp;libovolném městě či obci. Najdete zde také zvolené zastupitele, aktuálního starostu a další zajímavosti.</p>
-						<p-area class="ma mw80">
-							<div class="text-center">
-								<div v-for="(town, index) in enums.towns.capital">
-									<router-link :to="'/obec/' + town.num" :class="{'strong': index === 0}">
-										Hlavní město Praha
-									</router-link>	
-								</div>
+						<div class="smaller">
+							<p-area class="ma mw80">
+								<p-columns class="_10_15 _r strong">
+									<div v-for="(town, index) in enums.towns.capital">
+										<router-link :to="'/obec/' + town.num" class="red">
+											Hlavní město Praha
+										</router-link>	
+									</div>
+									<div v-for="(town, index) in sortBy([].concat(enums.towns.regional, enums.towns.other), 'name', null, true)">
+										<router-link :to="'/obec/' + town.num">
+											{{ town.name }}
+										</router-link>	
+									</div>
+								</p-columns>
+								
+							</p-area>
+							<div class="mt1 mw80 ma">
+								<search-town></search-town>
 							</div>
-							<div class="p-line"></div>
-							<p-columns class="_12 _r smaller">
-								<div v-for="(town, index) in sortBy([].concat(enums.towns.regional, enums.towns.other), 'name', null, true)">
-									<router-link :to="'/obec/' + town.num">
-										{{ town.name }}
-									</router-link>	
-								</div>
-							</p-columns>
-							<div class="p-line mt1"></div>
-							<search-town></search-town>
-						</p-area>
+						</div>
 					</p-block>
 
 				<p-block headline="O projektu" class="_pb0 mb2">

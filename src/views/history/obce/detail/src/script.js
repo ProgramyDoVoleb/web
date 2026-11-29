@@ -11,6 +11,7 @@ import StatsTiny from '@/components/stats/stats-tiny/do.vue';
 import StatsTimeline from '@/views/history/obce/detail/timeline/do.vue';
 import HistoryCandidates from '@/components/history/town/do.vue';
 import PersonPreviewBlock from '@/components/person-preview-block/do.vue'
+import { useNotifications } from '@/stores/notifications'
 import axios from 'axios';
 
 import { colorByItem, logoByItem } from '@/pdv/helpers';
@@ -244,6 +245,12 @@ export default {
 			});
 
 			if (coal.length > 0 && this.$refs.coal_source) {
+
+
+				const notify = useNotifications();
+				var note = notify.add('Odesílám návrh na doplnění');
+
+
 					axios.post(api + 'suggest/coalition', {
 						obec: this.obec,
 						coalition: String(coal.join(',')),
@@ -252,7 +259,8 @@ export default {
 						name: this.$refs.coal_name ? this.$refs.coal_name.value : null,
 						comment: this.$refs.coal_comment ? this.$refs.coal_comment.value : null
 					}).then(response => {
-						this.$refs.suggest_coalition.opened = false;
+						if (this.$refs.suggest_coalition) this.$refs.suggest_coalition.opened = false;
+						notify.update(note, 'Návrh odeslán ke kontrole, díky', 'green');
 					});
 			}
 		},
@@ -261,6 +269,10 @@ export default {
 			var option = this.$refs.mayor_person.selectedOptions;
 
 			if (this.$refs.mayor_source) {
+
+				const notify = useNotifications();
+				var note = notify.add('Odesílám návrh na doplnění');
+
 					axios.post(api + 'suggest/mayor', {
 						obec: this.obec,
 						mayor: option[0].innerText,
@@ -269,7 +281,8 @@ export default {
 						name: this.$refs.mayor_name ? this.$refs.mayor_name.value : null,
 						comment: this.$refs.mayor_comment ? this.$refs.mayor_comment.value : null
 					}).then(response => {
-						this.$refs.suggest_mayor.opened = false;
+						if (this.$refs.suggest_mayor) this.$refs.suggest_mayor.opened = false;
+						notify.update(note, 'Návrh odeslán ke kontrole, díky', 'green');
 					});
 			}
 		},

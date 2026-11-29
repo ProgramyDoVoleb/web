@@ -1,4 +1,7 @@
 <div class="p-block" :class="'_' + (level || 2)" :name="hash" :data-anchor="anchor || headline" :data-level="level || 2">
+	<div class="__icon text-center">
+		<p-icon :icon="icon" v-if="icon" size="4em"></p-icon>
+	</div>
 	<p-headline :level="level || 2" :anchor="anchor" :alert="alert" :class="{'_hide': hide}">
 		<div class="_label">{{ headline }}</div>
 		<div class="_sublabel">{{ subheadline }}</div>

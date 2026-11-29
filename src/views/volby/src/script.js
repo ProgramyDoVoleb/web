@@ -57,8 +57,8 @@ export default {
 			if (!this.elections) return null;
 
 			var regular = this.elections.list.filter(x => x.datum && x.datum > today && x.radne === 1);
-			var outlook = this.elections.list.filter(x => !x.datum);
-			var extra = this.elections.list.filter(x => x.datum && x.datum > today && x.radne === 0);
+			var outlook = this.elections.list.filter(x => !x.datum && x.radne === 1);
+			var extra = this.elections.list.filter(x => (!x.datum || x.datum > today) && x.radne === 0);
 
 			if (regular.length === 0) regular = this.elections.list.filter(x => x.cirka && x.radne === 1);
 
