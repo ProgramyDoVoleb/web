@@ -1,0 +1,94 @@
+<div class="party-colab">
+	<p-area background="transparent" borderColor="var(--greyish)" padding=".5em .5em .5em 1.5em">
+		
+		<template v-for="typ in ['PS', 'EP', 'SENAT', 'KZ', 'KV', 'PREZ']">
+			<template v-if="$coal.find(x => x.$volby.find(y => y.typ === typ) && x.$members.find(y => y.VSTRANA === VSTRANA))">
+				<p-collapsible :icon="enums.elections.find(x => x.key === typ).hash" :label="enums.elections.find(x => x.key === typ).name" :status="date(sortBy($coal.filter(x => x.$volby.find(y => y.typ === typ) && x.$members.find(y => y.VSTRANA === VSTRANA)), 'datum_posledni_' + typ, '2000-01-01', true, true)[0]['datum_posledni_' + typ], 3)">
+					<p-list>
+						<template v-for="el in sortBy(history.cis.volby.filter(x => x.typ === typ), 'datum', '2000-01-01', true, true)">
+							<div v-if="$coal.find(x => x.$volby.find(y => y.id === el.id) && x.$members.find(y => y.VSTRANA === VSTRANA))">
+								<div class="tiny dimm strong mb1">{{ date(el.datum, 3) }}</div>
+								<p-list class="invisible _025 smaller">
+									<div v-for="coal in sortBy($coal.filter(x => x.$volby.find(y => y.id === el.id) && x.$members.find(y => y.VSTRANA === VSTRANA)), 'POCET')" class="p-offset reverse balanced">
+										<div>
+											<p-label class="block" :color="colorByItem(coal, history)">
+												<router-link :to="'/rejstrik/' + coal.VSTRANA">{{ coal.NAZEV }}</router-link>
+											</p-label>
+										</div>
+										<div class="tiny dimm" v-if="['EP', 'PS', 'PREZ'].indexOf(typ) > -1">
+											<router-link class="dimm" :to="'/volby/' + enums.elections.find(x => x.key === typ).hash + '/' + el.id">{{ coal.$elections[typ].filter(x => x.volby === el.id).length }}&times;</router-link>											
+										</div>
+										<div class="tiny" v-if="typ === 'KZ'">											
+											<p-list-linear class="tiny or dimm" v-if="coal.$elections[typ].filter(x => x.volby === el.id).length < 4">
+												<span v-for="kraj in coal.$elections[typ].filter(x => x.volby === el.id)">
+													<router-link class="dimm" :to="'/volby/' + enums.elections.find(x => x.key === typ).hash + '/' + el.id + '/kraj/' + kraj.vid">{{ enums.regionsShort[kraj.vid - 1] }}</router-link>
+												</span>
+											</p-list-linear>
+											<p-popup class="tiny dimm" v-else>
+												<template #init>
+													<span class="dimm">
+														{{ coal.$elections[typ].filter(x => x.volby === el.id).length }}&times;
+													</span>
+												</template>
+												<template #content>
+													<p-list class="_05 smaller">
+														<div v-for="kraj in coal.$elections[typ].filter(x => x.volby === el.id)">
+															<router-link :to="'/volby/' + enums.elections.find(x => x.key === typ).hash + '/' + el.id + '/kraj/' + kraj.vid">{{ enums.regions[kraj.vid - 1] }}</router-link>
+														</div>
+													</p-list>
+												</template>
+											</p-popup>							
+										</div>
+										<div class="tiny" v-if="typ === 'SENAT'">											
+											<p-list-linear class="tiny or dimm" v-if="coal.$elections[typ].filter(x => x.volby === el.id).length < 4">
+												<span v-for="obvod in coal.$elections[typ].filter(x => x.volby === el.id)">
+													<router-link class="dimm" :to="'/volby/' + enums.elections.find(x => x.key === typ).hash + '/' + el.id + '/obvod/' + obvod.vid">{{ obvod.vid }}</router-link>
+												</span>
+											</p-list-linear>
+											<p-popup class="tiny dimm" v-else>
+												<template #init>
+													<span class="dimm">
+														{{ coal.$elections[typ].filter(x => x.volby === el.id).length }}&times;
+													</span>
+												</template>
+												<template #content>
+													<p-list class="_05 smaller">
+														<div v-for="obvod in coal.$elections[typ].filter(x => x.volby === el.id)">
+															<router-link :to="'/volby/' + enums.elections.find(x => x.key === typ).hash + '/' + el.id + '/obvod/' + obvod.vid">{{ obvod.vid }} &middot; {{ enums.obvody.find(x => x.id === obvod.vid).name }}</router-link>
+														</div>
+													</p-list>
+												</template>
+											</p-popup>								
+										</div>
+										<div class="tiny" v-if="typ === 'KV'">											
+											<p-list-linear class="tiny or dimm" v-if="coal.$elections[typ].filter(x => x.volby === el.id).length === 1">
+												<span v-for="obec in coal.$elections[typ].filter(x => x.volby === el.id)">
+													<router-link class="dimm" :to="'/volby/' + enums.elections.find(x => x.key === typ).hash + '/' + el.id + '/obec/' + obec.vid">{{ history.cis.obce.find(x => x.obec === obec.vid).NAZEVZAST }}</router-link>
+												</span>
+											</p-list-linear>
+											<p-popup class="tiny dimm" v-else>
+												<template #init>
+													<span class="dimm">
+														{{ coal.$elections[typ].filter(x => x.volby === el.id).length }}&times;
+													</span>
+												</template>
+												<template #content>
+													<p-list class="_05 smaller">
+														<div v-for="obec in coal.$elections[typ].filter(x => x.volby === el.id)">
+															<router-link :to="'/volby/' + enums.elections.find(x => x.key === typ).hash + '/' + el.id + '/obec/' + obec.vid">{{ history.cis.obce.find(x => x.obec === obec.vid).NAZEVZAST }}</router-link>
+														</div>
+													</p-list>
+												</template>
+											</p-popup>							
+										</div>
+									</div>
+								</p-list>
+							</div>
+						</template>
+					</p-list>
+				</p-collapsible>
+			</template>
+		</template>
+		
+	</p-area>
+</div>

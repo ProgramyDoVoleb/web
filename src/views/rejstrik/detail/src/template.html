@@ -188,7 +188,7 @@
 										<p-area class="highlight shadow smaller">
 											<template v-for="member in sortBy(history.cis.strany.filter(x => x.POCET === 1 && ('1,5,7,47,53,166,1245,720,721,768,1114,1178,1227,1265,714,1722').split(',').map(x => Number(x)).indexOf(x.VSTRANA) > -1 && x.VSTRANA != $full.VSTRANA), 'NAZEV', null, true)">
 												<p-collapsible :label="member.NAZEV" :logo="logoByItem(member, history)" :status="date(sortBy($full.$coalitions.filter(x => x.$members.find(y => y.VSTRANA === member.VSTRANA)), 'datum_posledni', '2000-12-31', true, true)[0]['datum_posledni'], 3)">
-
+													<party-colab :history="history" :VSTRANA="member.VSTRANA"></party-colab>
 												</p-collapsible>									
 											</template>
 											<div class="smallest mt1 text-right">Datum poslední spolupráce</div>
@@ -198,7 +198,7 @@
 											<p-collapsible label="Zobrazit seznam" borderless="1">
 												<template v-for="member in sortBy(history.cis.strany.filter(x => x.POCET === 1 && ('1,5,7,47,53,166,1245,720,721,768,1114,1178,1227,1265,714,1722').split(',').map(x => Number(x)).indexOf(x.VSTRANA) === -1 && x.VSTRANA != $full.VSTRANA), 'NAZEV', null, true)">
 													<p-collapsible :label="member.NAZEV" :logo="logoByItem(member, history)" :status="date(sortBy($full.$coalitions.filter(x => x.$members.find(y => y.VSTRANA === member.VSTRANA)), 'datum_posledni', '2000-12-31', true, true)[0]['datum_posledni'], 3)">
-
+														<party-colab :history="history" :VSTRANA="member.VSTRANA"></party-colab>
 													</p-collapsible>									
 												</template>
 											</p-collapsible>
@@ -208,7 +208,7 @@
 											<template v-if="$full.$coalitions.find(x => x.$elections[eltype.key] && x.$elections[eltype.key].length > 0)">
 												<p-collapsible :label="eltype.name" :status="$full.$coalitions.filter(x => x.$elections[eltype.key] && x.$elections[eltype.key].length > 0).length">
 													<p-list class="_05">
-														<div v-for="(coal, index2) in sortBy($full.$coalitions.filter(x => x.$elections[eltype.key] && x.$elections[eltype.key].length > 0), 'datum_posledni', null, true, true)">
+														<div v-for="(coal, index2) in sortBy($full.$coalitions.filter(x => x.$elections[eltype.key] && x.$elections[eltype.key].length > 0), 'datum_posledni_' + eltype.key, null, true, true)">
 															<p-area :borderColor="colorByItem(coal, history)">
 																<div class="p-offset reverse">
 																	<div>

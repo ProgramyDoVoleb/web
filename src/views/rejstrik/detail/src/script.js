@@ -12,6 +12,7 @@ import SearchParty from '@/components/search-party/do.vue'
 import PartyInElections from '@/views/rejstrik/detail/detail/do.vue'
 import PartyInUpcomingElections from '@/views/rejstrik/detail/upcoming/do.vue'
 import PartyPolls from '@/components/party-polls/do.vue'
+import PartyColab from '@/views/rejstrik/detail/colab/do.vue'
 
 export default {
 	name: 'layout-strana',
@@ -31,7 +32,8 @@ export default {
 	SearchParty,
 	PartyInElections,
 	PartyInUpcomingElections,
-	PartyPolls
+	PartyPolls,
+	PartyColab
   },
 	computed: {
 		id: function () {
