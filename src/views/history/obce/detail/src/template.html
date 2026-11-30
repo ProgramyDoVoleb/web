@@ -32,12 +32,12 @@
 							</div>
 						</p-block>
 
-						<p-block headline="Vedení zastupitelstva" class="mw40 ma">
+						<p-block headline="Vedení zastupitelstva" class="mw50 ma">
 							<p-area v-if="current && leadership && (leadership.mayor != -1 || leadership.coalition != -1)" class="highlight shadow">
-								<p-grid class="_1_2">
+								<p-grid class="_1_2 _r _g1">
 									<div v-if="leadership.mayor != -1">
 										<div class="smallest mb1 strong">{{ [3,4].indexOf(leadership.cis.obec[0].DRUHZASTUP) === -1 ? 'Starosta' : 'Primátor' }}</div>
-										<person-preview-block :link="'/volby/komunalni-volby/' + leadership.mayor.volby" :cand="leadership.mayor" :current="{$kandidati: []}" :data="leadership" :party="leadership.party" class="_noBG"></person-preview-block>
+										<person-preview-block :link="'/volby/komunalni-volby/' + leadership.mayor.volby" :cand="leadership.mayor" :current="{$kandidati: []}" :data="leadership" :party="leadership.party" class="_noBG" :omitElected="1"></person-preview-block>
 									</div>
 									<div v-if="leadership.coalition != -1">
 										<div class="smallest mb1 strong">

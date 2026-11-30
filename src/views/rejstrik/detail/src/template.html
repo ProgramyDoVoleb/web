@@ -186,7 +186,7 @@
 										<p class="text-center">V průběhu času a napříč volbami došlo ke spolupráci s těmito stranami:</p>
 
 										<p-area class="highlight shadow smaller">
-											<template v-for="member in sortBy(history.cis.strany.filter(x => x.POCET === 1 && ('1,5,7,47,53,166,1245,720,721,768,1114,1178,1227,1265,714,1722').split(',').map(x => Number(x)).indexOf(x.VSTRANA) > -1 && x.VSTRANA != $full.VSTRANA), 'NAZEV', null, true)">
+											<template v-for="member in sortBy(history.cis.strany.filter(x => x.POCET === 1 && ('1,5,7,47,53,166,1245,720,721,768,1114,1178,1227,1265,714,1722').split(',').map(x => Number(x)).indexOf(x.VSTRANA) > -1 && x.VSTRANA != $full.VSTRANA).filter(a => $full.$coalitions.find(x => x.$members.find(y => y.VSTRANA === a.VSTRANA) && x.datum_posledni != '2000-01-01')), 'NAZEV', null, true)">
 												<p-collapsible :label="member.NAZEV" :logo="logoByItem(member, history)" :status="date(sortBy($full.$coalitions.filter(x => x.$members.find(y => y.VSTRANA === member.VSTRANA)), 'datum_posledni', '2000-12-31', true, true)[0]['datum_posledni'], 3)">
 													<party-colab :history="history" :VSTRANA="member.VSTRANA"></party-colab>
 												</p-collapsible>									
@@ -196,7 +196,7 @@
 										<p class="text-center">a také dalšími menšími stranami:</p>
 										<p-area>
 											<p-collapsible label="Zobrazit seznam" borderless="1">
-												<template v-for="member in sortBy(history.cis.strany.filter(x => x.POCET === 1 && ('1,5,7,47,53,166,1245,720,721,768,1114,1178,1227,1265,714,1722').split(',').map(x => Number(x)).indexOf(x.VSTRANA) === -1 && x.VSTRANA != $full.VSTRANA), 'NAZEV', null, true)">
+												<template v-for="member in sortBy(history.cis.strany.filter(x => x.POCET === 1 && ('1,5,7,47,53,166,1245,720,721,768,1114,1178,1227,1265,714,1722').split(',').map(x => Number(x)).indexOf(x.VSTRANA) === -1 && x.VSTRANA != $full.VSTRANA).filter(a => $full.$coalitions.find(x => x.$members.find(y => y.VSTRANA === a.VSTRANA) && x.datum_posledni != '2000-01-01')), 'NAZEV', null, true)">
 													<p-collapsible :label="member.NAZEV" :logo="logoByItem(member, history)" :status="date(sortBy($full.$coalitions.filter(x => x.$members.find(y => y.VSTRANA === member.VSTRANA)), 'datum_posledni', '2000-12-31', true, true)[0]['datum_posledni'], 3)">
 														<party-colab :history="history" :VSTRANA="member.VSTRANA"></party-colab>
 													</p-collapsible>									
@@ -244,6 +244,7 @@
 										</template>
 									</p-block>
 						</template>
+						<p-loader v-else></p-loader>
 						<template v-if="!$main.$members">
 							<p-block headline="Upozornění" :hide="true" class="mw30 ma">
 								<p-area class="smallest">

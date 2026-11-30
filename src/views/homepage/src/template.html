@@ -281,7 +281,7 @@
 						<p class="lead">Pokud byste se chtěli podívat na zapojení strany v následujících volbách, minulé výsledky, přehled koalic, zjistit důležité odkazy nebo přehled krajských organizací.</p>
 						<p-loader :rule="parties">
 							<div v-if="parties">
-								<p-grid class="_8 ma mw60">								
+								<p-grid class="_6 ma mw60 _g05">								
 									<div v-for="(item, index) in parties.list">
 										<p-area>
 											<div class="text-center">
@@ -305,7 +305,7 @@
 													</div>
 												</router-link>
 												<div>
-													<router-link to="/rejstrik" class="smaller strong">Hledat další</router-link>
+													<router-link to="/rejstrik" class="smaller strong">Hledat...</router-link>
 												</div>
 											</div>
 										</p-area>

@@ -10,8 +10,9 @@
   }
 }
 
-._8 > .__c, ._squeeze > .__c {grid-template-columns: repeat( auto-fill, minmax(8em, 1fr) )}
-._10 > .__c, ._tiny > .__c {grid-template-columns: repeat( auto-fill, minmax(10em, 1fr) )}
+._6 > .__c, ._squeeze > .__c {grid-template-columns: repeat( auto-fill, minmax(6em, 1fr) )}
+._8 > .__c, ._tiny > .__c {grid-template-columns: repeat( auto-fill, minmax(8em, 1fr) )}
+._10 > .__c {grid-template-columns: repeat( auto-fill, minmax(10em, 1fr) )}
 ._12 > .__c {grid-template-columns: repeat( auto-fill, minmax(12em, 1fr) )}
 ._15 > .__c {grid-template-columns: repeat( auto-fill, minmax(15em, 1fr) )}
 ._20 > .__c {grid-template-columns: repeat( auto-fill, minmax(20em, 1fr) )}
