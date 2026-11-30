@@ -1,14 +1,48 @@
 <div class="layout-homepage">
 	<p-layout-simple>
+		<p-loader v-if="!data"></p-loader>
 			<p-block :headline="data ? ($main.NAZEV.length > 32 ? truncate($main.NAZEV, 32, true) : $main.NAZEV) : 'Načítám'" :level="1" :subheadline="data ? $main.$core[0].NAZEV : null" :hide="true">
 				
 				<p-loader :rule="data">
 					<div v-if="data">
+
+						<div class="tiny dimm text-center mt-1 mb2">
+							Informace na této stránce jsou na základě dostupných otevřených dat ČSÚ od roku 2000, v případě senátních voleb od roku 1996. Subjekt mohl působit i dřívěji.
+						</div>
+
 						
-								<div v-if="logoByItem($main, data)">
+								<div v-if="!logoByItem($main, data).includes('empty.png')">
 									<p-image :src="logoByItem($main, data)" width="6em" :round="true" class="ma mb1"></p-image>
 								</div>
 								<p-headline :level="1" :headline="($main.NAZEV.length > 32 ? truncate($main.NAZEV, 32, true) : $main.NAZEV)"></p-headline>
+
+						<p-box-group class="jcc mb1" v-if="$elections">
+							<p-box>
+								<p-box-badge>
+									<p-lang :value="$elections.length" :end="['žádné volby', '1 volby', '%% volby', '%% voleb']"></p-lang>
+								</p-box-badge>
+							</p-box>
+							<p-box v-if="$elections.length === 1">
+								<p-box-badge>
+									pouze {{ date($elections[$elections.length - 1].$volby.datum, 3) }}
+								</p-box-badge>								
+							</p-box>
+							<template v-if="$elections.length > 1">
+								<p-box>
+									<p-box-badge>
+										{{ date($elections[$elections.length - 1].$volby.datum, 4) }} — {{ date($elections[0].$volby.datum, 4)}}										
+									</p-box-badge>
+								</p-box>
+							</template>
+							<p-box v-if="$full && !$full.$members">
+								<p-box-badge :class="active ? 'green' : 'red'">
+									<span class="ml-025">
+										<p-icon :icon="active ? 'icon-check' : 'icon-against'"></p-icon>
+									</span>
+								</p-box-badge>
+							</p-box>
+						</p-box-group>
+						<p-loader v-else reserve="4em"></p-loader>
 
 						<p-box-group class="jcc" v-if="$meta.social.length > 0">
 							<!-- <p-box> -->
@@ -22,32 +56,50 @@
 							<!-- </p-box> -->
 						</p-box-group>
 								<p class="lead" v-if="$full">
-										<template v-if="history">{{ $full.$members ? 'Koaliční k' : 'K' }}andidátní listinu <em>{{$full.NAZEV }}</em> mohli lidé najít u <p-lang :value="$elections.length" :end="['žádných voleb', 'jedněch voleb', '%% voleb', '%% voleb']"></p-lang>. Od založení České republiky byly první volby s účastí jejích kandidátů dne {{ date($elections[$elections.length - 1].$volby.datum, 3)}} a naposledy se ocházeli o hlasy voličů dne {{date($elections[0].$volby.datum, 3)}}.</template>
-										V průběhu času používali <p-lang :value="$main.$core.length" :end="['', 'jeden a ten samý název či zkratku', '%% názvy či zkratky', '%% názvů či zkratek']"></p-lang>.
+										<template v-if="history">
+											Kandidáti a kandidátky 
+											{{ $full.$members ? 'spojení do ' + partyTyp.toLowerCase() : ($main && $main.$data.mvcr && $main.$data.mvcr.length > 0 ? ($main.$data.mvcr[0].valueParsed.type === 'party' ? 'strany' : 'hnutí') : 'strany') }} <em>{{$full.ZKRATKA || $full.NAZEV }}</em> 
+											šli do <p-lang :value="$elections.length" :end="['žádných voleb', 'jedněch voleb', '%% voleb', '%% voleb']"></p-lang>. 
+										</template>
+										<template v-if="$elections.length === 1">
+											Šlo o {{ enums.elections.find(x => x.key === $elections[0].$volby.typ).name.toLowerCase() }} dne {{ date($elections[0].$volby.datum, 3) }}.
+										</template>
+										<template v-if="$elections.length > 1">
+											{{ active ? 'Zatím n' : 'N' }}aposledy se o hlasy voličů ucházeli 
+											{{date($elections[0].$volby.datum, 3)}}.
+											ČSÚ ve svých otevřených datech uvádí první volby s účastí jejích kandidátů dne 
+											{{ date($elections[$elections.length - 1].$volby.datum, 3)}}. 
+											Během let 
+											{{ $main && $main.$data.mvcr && $main.$data.mvcr.length > 0 ? ($main.$data.mvcr[0].valueParsed.type === 'party' ? 'používala strana' : 'používalo hnutí') : 'používala strana' }}
+											<p-lang :value="$main.$core.length" :end="['', 'jeden a ten samý název či zkratku', 'více názvů či zkratky', 'mnoho názvů či zkratek']"></p-lang>.
+										</template>
 										<span v-if="$full.$members">
-											Koalici tvoří <p-lang :value="$full.$members.length" :end="['', 'jedna strana', '%% strany', '%% stran']"></p-lang>: 
-											<p-list-linear>
-												<li v-for="(member, index) in $full.$members">
-													{{ member.ZKRATKA }}
-												</li>
-											</p-list-linear>.
+											{{ partyTyp }} vznikl{{ partyTyp === 'Koalice' ? 'a' : 'o' }} spoluprací <p-lang :value="$full.$members.filter(x => x.VSTRANA != 80).length" :end="['', 'jedné strany', '%% stran', '%% stran']"></p-lang>: 
+											<p-list-linear class="inline">
+												<li v-for="(member, index) in $full.$members.filter(x => x.VSTRANA != 80)">
+													<router-link :to="'/rejstrik/' + member.VSTRANA">{{ member.ZKRATKA }}</router-link></li>
+												<li v-if="$full.$members.find(x => x.VSTRANA === 80)">
+													nezávislých kandidátů</li></p-list-linear>.
 										</span>
 										<span v-if="$full.$coalitions && $full.$coalitions.length > 0">
-											Nominanty <em>{{$full.ZKRATKA }}</em> mohli lidé najít také v rámci <p-lang :value="$full.$coalitions.length" :end="['', 'jedné koalice', '%% koalic', '%% různých koalic']"></p-lang>.
+											Nominanty {{ $main && $main.$data.mvcr && $main.$data.mvcr.length > 0 ? ($main.$data.mvcr[0].valueParsed.type === 'party' ? 'strany' : 'hnutí') : 'strany' }} <em>{{$full.ZKRATKA }}</em> 
+											mohli voliči najít také v rámci <p-lang :value="$full.$coalitions.length" :end="['', 'jedné koalice či sdružení', '%% koalic či sdružení', '%% různých koalic či sdružení']"></p-lang>.
 										</span>
+										<template v-if="$full.$members">
+											{{ partyTyp }} může mít pro různé volby i různá zastupitelstva jiný název, proto jde o shrnutí všech případů, kdy došlo k takovémuto spojení. V budoucnosti může <em>čistě teoreticky</em> opět dojít ke spolupráci ve stejném složení.
+										</template>
 									</p>
-								<p v-if="$main.NAZEV.length > 32" class="smallest text-center"><strong>Celý název: </strong>{{ $main.NAZEV }}</p>
+								<p v-if="$main.NAZEV.length > 32 && $full && !$full.$members" class="smallest text-center"><strong>Celý název: </strong>{{ $main.NAZEV }}</p>
 						<!-- <div class="p-gap"></div> -->
-						<template v-if="$main.$core[0].TYP === 'S' && (!$main.$data.active || $main.$data.active.length === 0 || $main.$data.active[0].value === 0)">
-							<div class="p-gap"></div>
+						<div v-if="$main && $main.$core[0].TYP === 'S' && !active" class="mt-2 text-center">
 							<p-area class="inline smallest strong red">
-								<p-label color="var(--red)">Již delší dobu není aktivní</p-label>
+								<p-label color="var(--red)">Podle záznamů ministerstva vnitra už {{ $main && $main.$data.mvcr && $main.$data.mvcr.length > 0 ? ($main.$data.mvcr[0].valueParsed.type === 'party' ? 'strana' : 'hnutí') : 'strana' }} <strong class="red">není aktivní</strong>.</p-label>
 							</p-area>
-						</template>
-						<div class="p-gap_2"></div>
-						<p-block headline="Koalice" v-if="$main.$members">
+						</div>
+						<div class="p-gap _4"></div>
+						<p-block headline="Spolupráce" v-if="$main.$members">
 							<p-columns class="tight">
-								<div v-for="(member, index) in $main.$members">
+								<div v-for="(member, index) in $main.$members.filter(x => x.VSTRANA != 80)">
 									<p-area>
 										<div class="p-offset">
 											<div>
@@ -60,9 +112,22 @@
 										</div>
 									</p-area>
 								</div>
+								<div v-if="$main.$members.find(x => x.VSTRANA === 80)">
+									<p-area>
+										<div class="p-offset">
+											<div>
+												<p-image :src="logoByItem({}, data, null, null, true, true, true)" width="4rem" :rounded="true" :missing="true"></p-image>
+											</div>
+											<div>
+												<strong>nezávislí kandidáti</strong>
+												<div class="smallest dimm">kandidáti nebo místní subjekt</div>
+											</div>
+										</div>
+									</p-area>
+								</div>
 							</p-columns>
 						</p-block>
-						<p-block headline="V nadcházejících volbách" class="mw60 ma">
+						<p-block headline="V nadcházejících volbách" class="mw60 ma" v-if="active">
 							<p-area class="highlight shadow">
 								<party-in-upcoming-elections :id="Number(String(id).split('-')[0])"></party-in-upcoming-elections>
 							</p-area>
@@ -186,19 +251,25 @@
 										<p class="text-center">V průběhu času a napříč volbami došlo ke spolupráci s těmito stranami:</p>
 
 										<p-area class="highlight shadow smaller">
-											<template v-for="member in sortBy(history.cis.strany.filter(x => x.POCET === 1 && ('1,5,7,47,53,166,1245,720,721,768,1114,1178,1227,1265,714,1722').split(',').map(x => Number(x)).indexOf(x.VSTRANA) > -1 && x.VSTRANA != $full.VSTRANA).filter(a => $full.$coalitions.find(x => x.$members.find(y => y.VSTRANA === a.VSTRANA) && x.datum_posledni != '2000-01-01')), 'NAZEV', null, true)">
+											<template v-for="member in sortBy(history.cis.strany.filter(x => x.POCET === 1 && ('1,5,7,47,53,166,1245,720,721,768,1114,1178,1227,1265,714,1722').split(',').map(x => Number(x)).indexOf(x.VSTRANA) > -1 && x.VSTRANA != $full.VSTRANA).filter(a => $full.$coalitions.find(x => x.$members.find(y => y.VSTRANA === a.VSTRANA) && x.datum_posledni != '1993-01-01')), 'NAZEV', null, true)">
 												<p-collapsible :label="member.NAZEV" :logo="logoByItem(member, history)" :status="date(sortBy($full.$coalitions.filter(x => x.$members.find(y => y.VSTRANA === member.VSTRANA)), 'datum_posledni', '2000-12-31', true, true)[0]['datum_posledni'], 3)">
 													<party-colab :history="history" :VSTRANA="member.VSTRANA"></party-colab>
+													<div class="mt1 smallest strong">
+														<router-link :to="'/rejstrik/' + member.VSTRANA">Více o <em>{{ member.ZKRATKA }}</em></router-link>
+													</div>
 												</p-collapsible>									
 											</template>
 											<div class="smallest mt1 text-right">Datum poslední spolupráce</div>
 										</p-area>
 										<p class="text-center">a také dalšími menšími stranami:</p>
 										<p-area>
-											<p-collapsible label="Zobrazit seznam" borderless="1">
-												<template v-for="member in sortBy(history.cis.strany.filter(x => x.POCET === 1 && ('1,5,7,47,53,166,1245,720,721,768,1114,1178,1227,1265,714,1722').split(',').map(x => Number(x)).indexOf(x.VSTRANA) === -1 && x.VSTRANA != $full.VSTRANA).filter(a => $full.$coalitions.find(x => x.$members.find(y => y.VSTRANA === a.VSTRANA) && x.datum_posledni != '2000-01-01')), 'NAZEV', null, true)">
+											<p-collapsible label="Zobrazit seznam" borderless="1" class="smaller">
+												<template v-for="member in sortBy(history.cis.strany.filter(x => x.POCET === 1 && ('1,5,7,47,53,166,1245,720,721,768,1114,1178,1227,1265,714,1722').split(',').map(x => Number(x)).indexOf(x.VSTRANA) === -1 && x.VSTRANA != $full.VSTRANA).filter(a => $full.$coalitions.find(x => x.$members.find(y => y.VSTRANA === a.VSTRANA) && x.datum_posledni != '1993-01-01')), 'NAZEV', null, true)">
 													<p-collapsible :label="member.NAZEV" :logo="logoByItem(member, history)" :status="date(sortBy($full.$coalitions.filter(x => x.$members.find(y => y.VSTRANA === member.VSTRANA)), 'datum_posledni', '2000-12-31', true, true)[0]['datum_posledni'], 3)">
 														<party-colab :history="history" :VSTRANA="member.VSTRANA"></party-colab>
+														<div class="mt1 smallest strong">
+															<router-link :to="'/rejstrik/' + member.VSTRANA">Více o <em>{{ member.ZKRATKA }}</em></router-link>
+														</div>
 													</p-collapsible>									
 												</template>
 											</p-collapsible>
@@ -302,7 +373,7 @@
 									</div>
 								</p-columns>
 							</p-block>
-							<p-block headline="Odkazy" class="mw40 ma">
+							<p-block headline="Odkazy" class="mw40 ma" v-if="[].concat($meta.web, $meta.social, $meta.link, $meta.wiki).length > 0">
 								<p-list class="invisible">
 									<template v-for="(typ, index1) in ['web', 'social', 'link', 'wiki']">
 										<div v-for="(item, index) in $meta[typ].filter(x => !x.kraj)">
@@ -322,7 +393,7 @@
 									</template>
 								</p-list>
 							</p-block>
-							<p-block headline="Kontakty" class="mw40 ma">
+							<p-block headline="Kontakty" class="mw40 ma" v-if="[].concat($meta.address, $meta.phone, $meta.email).length > 0">
 								<p-area>
 									
 									<p-list class="">
@@ -344,7 +415,7 @@
 									</p-list>
 								</p-area>
 							</p-block>
-							<p-block headline="V krajích">
+							<p-block headline="V krajích" v-if="[].concat($meta.web, $meta.social, $meta.link, $meta.wiki).filter(x => x.kraj).length > 0">
 								<!-- <p-area :borderColor="colorByItem($main, data)"> -->
 									<p-columns class="_20">
 										<div v-for="(kraj, index) in enums.regions">

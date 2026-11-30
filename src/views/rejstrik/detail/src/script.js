@@ -141,6 +141,22 @@ export default {
 			arr.sort((a, b) => a.type.localeCompare(b.type, 'cs'));
 
 			return arr;
+		},
+		partyTyp: function () {
+			var s = 'Strana';
+
+			if (this.$full && this.$full.$members) {
+				s = 'Koalice';
+
+				if (this.$full.$members.find(x => x.VSTRANA === 80)) {
+					s = 'Sdružení';
+				}
+			}
+
+			return s;
+		},
+		active: function () {
+			return (this.$full && this.$full.$members) || (this.$main && this.$main.$data.mvcr.length > 0 && this.$main.$data.mvcr[0].valueParsed.is_active === true)
 		}
 	},
   methods: {
