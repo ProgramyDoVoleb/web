@@ -4,7 +4,7 @@
 								<div class="ma mw80">
 								<p-list class="invisible _15">
 									<template v-if="day.sys.length > 0">
-										<div class="smallest dimm strong text-center mb1">Novinky na Programech do voleb</div>
+										<div class="smallest dimm strong text-center mv1">Novinky na Programech do voleb</div>
 										<div class="mw40 ma">
 											<p-list>
 												<div v-for="item in day.sys">
@@ -175,7 +175,7 @@
 										</p-columns>
 									</template>
 									<template v-if="day.main.length > 0 && day.main.find(x => x.$relates.length > 0)">
-										<div class="smallest dimm strong text-center mb1">Významné zprávy z médií</div>
+										<div class="smallest dimm strong text-center mv1">Významné zprávy z médií</div>
 										<!-- <div v-if="day.main.find(x => x.$relates.length > 0)"> -->
 										<div class="mw30 ma">
 											<p-list class="invisible _05">
@@ -210,7 +210,7 @@
 										</div>
 									</template>
 									<template v-if="day.polls.length > 0">
-										<div class="smallest dimm strong text-center mb1">Volební průzkumy</div>
+										<div class="smallest dimm strong text-center mv1">Volební průzkumy</div>
 										<div>
 											<div class="mw40 ma">
 												<p-list>
@@ -224,7 +224,7 @@
 										</div>
 									</template>
 									<template v-if="day.events.length > 0">
-										<div class="smallest dimm strong text-center mb1">Události a akce</div>
+										<div class="smallest dimm strong text-center mv1">Události a akce</div>
 										<p-columns class="mw40 ma _15">
 											<div v-for="event in day.events" class="pb05">
 												<p-area class="highlight">
@@ -234,7 +234,7 @@
 										</p-columns>
 									</template>
 									<template v-if="day.media.length > 0">
-										<div class="smallest dimm strong text-center mb1">Články a rozhovory</div>
+										<div class="smallest dimm strong text-center mv1">Články a rozhovory</div>
 										<div class="mw60 ma">
 											<p-columns class="_20">
 												<div v-for="item in day.media">
@@ -248,10 +248,18 @@
 																	<p-image :src="getMedia(item.source)" width="3em" class="rounded shadow" :rounded="1"></p-image>
 																</div>
 																<div>
-																	<template v-if="item.node">
+																	<template v-if="item.node && item.csu_table != 'csu_volby'">
 																		<!-- <div> -->
 																			<router-link :to="'/bod/' + item.csu_table + '/' + item.csu_id">
 																				{{ item.csu_table === 'csu_kv_ros' ? item.node.NAZEV : item.node.ZKRATKA || item.node.JMENO + ' ' + item.node.PRIJMENI }}
+																			</router-link>
+																			<br>
+																		<!-- </div> -->
+																	</template>
+																	<template v-if="item.node && item.csu_table === 'csu_volby'">
+																		<!-- <div> -->
+																			<router-link :to="'/volby/' + enums.elections.find(x => x.key === item.node.typ).hash + '/' + item.csu_id">
+																				{{ enums.elections.find(x => x.key === item.node.typ).name }}
 																			</router-link>
 																			<br>
 																		<!-- </div> -->
@@ -266,7 +274,7 @@
 										</div>
 									</template>
 									<template v-if="day.main.length > 0 && day.main.find(x => x.$relates.length === 0)">
-										<div class="smallest dimm strong text-center mb1">Další zprávy</div>
+										<div class="smallest dimm strong text-center mv1">Další zprávy</div>
 										<div>
 											<div class="mw30 ma">
 												<p-area>
@@ -283,7 +291,7 @@
 										</div>
 									</template>
 									<template v-if="day.comm.length > 0">
-										<div class="smallest dimm strong text-center mb1">Komentáře</div>
+										<div class="smallest dimm strong text-center mv1">Komentáře</div>
 										<div v-for="item in day.comm">
 											<h4 class="mv0 smaller">
 												<p-link :href="item.source" class="is-span strong mono">{{ item.title }}</p-link>

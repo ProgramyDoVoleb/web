@@ -59,7 +59,7 @@
   font-weight: 400;
   // letter-spacing: 0;
   color: #000;
-  font-size: 16px;
+  font-size: 18px;
 
   .dark & {
     color: #fff;
@@ -594,6 +594,10 @@ button:not(.inline) {
   display: none;
   @media (min-width: 1024px) {
     display: block;
+
+    > ul {
+      margin-top: .08em;
+    }
   }
 }
 
@@ -612,7 +616,7 @@ button:not(.inline) {
 
   .p-icon {
     position: absolute;
-    top: -.2em;
+    top: -.25em;
   }
 }
 
