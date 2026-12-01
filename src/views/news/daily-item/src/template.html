@@ -4,7 +4,7 @@
 								<div class="ma mw80">
 								<p-list class="invisible _15">
 									<template v-if="day.sys.length > 0">
-										<div class="smallest dimm strong text-center">Novinky na Programech do voleb</div>
+										<div class="smallest dimm strong text-center mb1">Novinky na Programech do voleb</div>
 										<div class="mw40 ma">
 											<p-list>
 												<div v-for="item in day.sys">
@@ -175,12 +175,12 @@
 										</p-columns>
 									</template>
 									<template v-if="day.main.length > 0 && day.main.find(x => x.$relates.length > 0)">
-										<div class="smallest dimm strong text-center">Významné zprávy z médií</div>
+										<div class="smallest dimm strong text-center mb1">Významné zprávy z médií</div>
 										<!-- <div v-if="day.main.find(x => x.$relates.length > 0)"> -->
-										<div class="mw40 ma">
+										<div class="mw30 ma">
 											<p-list class="invisible _05">
 												<div v-for="item in day.main.filter(x => x.$relates.length > 0)">
-													<p-area>
+													<p-area padding="2em" class="highlight shadow">
 														<h4><p-link :href="item.source">{{ item.title.split(' – ')[0].split(' - ')[0].split(' • ')[0].split(' | ')[0].split(' — ')[0] }}</p-link></h4>
 														<p v-if="item.content" v-html="(item.content || '').split('Původní text: ').join('')" class="smaller mt-1"></p>
 														<p class="smallest">
@@ -210,7 +210,7 @@
 										</div>
 									</template>
 									<template v-if="day.polls.length > 0">
-										<div class="smallest dimm strong text-center">Volební průzkumy</div>
+										<div class="smallest dimm strong text-center mb1">Volební průzkumy</div>
 										<div>
 											<div class="mw40 ma">
 												<p-list>
@@ -224,7 +224,7 @@
 										</div>
 									</template>
 									<template v-if="day.events.length > 0">
-										<div class="smallest dimm strong text-center">Události a akce</div>
+										<div class="smallest dimm strong text-center mb1">Události a akce</div>
 										<p-columns class="mw40 ma _15">
 											<div v-for="event in day.events" class="pb05">
 												<p-area class="highlight">
@@ -234,7 +234,7 @@
 										</p-columns>
 									</template>
 									<template v-if="day.media.length > 0">
-										<div class="smallest dimm strong text-center">Články a rozhovory</div>
+										<div class="smallest dimm strong text-center mb1">Články a rozhovory</div>
 										<div class="mw60 ma">
 											<p-columns class="_20">
 												<div v-for="item in day.media">
@@ -266,7 +266,7 @@
 										</div>
 									</template>
 									<template v-if="day.main.length > 0 && day.main.find(x => x.$relates.length === 0)">
-										<div class="smallest dimm strong text-center">Další zprávy</div>
+										<div class="smallest dimm strong text-center mb1">Další zprávy</div>
 										<div>
 											<div class="mw30 ma">
 												<p-area>
@@ -283,7 +283,7 @@
 										</div>
 									</template>
 									<template v-if="day.comm.length > 0">
-										<div class="smallest dimm strong text-center">Komentáře</div>
+										<div class="smallest dimm strong text-center mb1">Komentáře</div>
 										<div v-for="item in day.comm">
 											<h4 class="mv0 smaller">
 												<p-link :href="item.source" class="is-span strong mono">{{ item.title }}</p-link>
@@ -380,7 +380,7 @@
 											</p-columns>
 										</div>
 									</template>
-									<div class="text-center smallest">
+									<div class="text-center smallest mt1">
 										<!-- <p-area class="inline smallest strong" background="var(--blue11)"> -->
 											<p-list-linear class="or">
 												<li v-if="day.datum === today">

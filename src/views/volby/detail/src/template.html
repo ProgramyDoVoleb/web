@@ -35,7 +35,7 @@
 														<p-link class="strong" :href="item.source">{{ item.value }}</p-link>
 													</div>
 													<div class="p-gap _05"></div>
-													<template v-if="item.csu_table">
+													<template v-if="item.csu_table && item.$node">
 														<div class="smallest dimm">
 															<router-link :to="'/bod/' + item.csu_table + '/' + item.csu_id" class="is-span dimm">{{ item.$node[0].NAZEV || item.$node[0].JMENO + ' ' + item.$node[0].PRIJMENI }}</router-link>
 														</div>
@@ -97,18 +97,21 @@
 								<p-popup preClass="green strong"><template #init>Přidat událost</template><template #content><editable-event :pointer="'csu_volby:' + id" :elections="id"></editable-event></template></p-popup>
 							</div>
 						</p-block>
-						<p-block headline="Poznámky" class="mw60 ma" v-if="(current.$data.note || []).length > 0">
-							<p-list height="1">
-								<div v-for="(item, index) in (current.$data.note || [])">
-									<div>
-										<strong>{{ item.value }}</strong>
-										<div class="smaller mt1" v-if="item.label" v-html="item.label"></div>
+						<p-block headline="Poznámky" class="mw40 ma" v-if="(current.$data.note || []).length > 0">
+							<p-area>
+								<p-list>
+									<div v-for="(item, index) in (current.$data.note || [])">
+										<div>
+											<strong>{{ item.value }}</strong>
+											<div class="smaller mt1" v-if="item.label" v-html="item.label"></div>
+										</div>
+										<div class="p-line"></div>
+										<!-- <div class="smallest dimm">Vloženo {{ date(item.updated)}}</div> -->
+										<div class="smallest dimm">Vloženo {{ date(item.updated)}}<template v-if="item.source">, zdroj <p-link :href="item.source" class="dimm">{{ domain(item.source) }}</p-link></template></div>
 									</div>
-									<div class="p-gap_05"></div>
-									<!-- <div class="smallest dimm">Vloženo {{ date(item.updated)}}</div> -->
-									<div class="smallest dimm">Vloženo {{ date(item.updated)}}<template v-if="item.source">, zdroj <p-link :href="item.source" class="dimm">{{ domain(item.source) }}</p-link></template></div>
-								</div>
-							</p-list>
+								</p-list>
+
+							</p-area>
 							<div v-if="current.editace === 1" class="smallest _edit mt3">
 								<p-icon icon="edit"></p-icon>
 								&nbsp;

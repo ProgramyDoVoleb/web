@@ -41,6 +41,13 @@
 							</p-link>
 						</template>
 					</template>
+					<template v-if="cand.$data.web && cand.$data.web.length > 0" class="_soc">
+						<template v-for="(soc, indexS) in checkDuplicates(cand.$data.web)">
+							<p-link :href="soc.value">
+								<p-icon :src="cdn + 'icon/' + type(soc.value) + '.svg'" size="2em" border="transparent 1px solid"></p-icon>
+							</p-link>
+						</template>
+					</template>
 				</div>
 				<div>
 					<!-- <p-label :after="true" :color="cand.MANDAT === 'A' ? 'var(--green)' : null"> -->
@@ -91,6 +98,30 @@
 							</div>
 						</div>
 					</template>
+					<template v-if="(cand.$data.program && cand.$data.program.length > 0) || (cand.$program && cand.$program.length > 0) || (cand.$priority && cand.$priority > 0)">
+						<div class="mt1 smallest">
+							<p-list-linear class="or">
+
+								<template v-for="program in cand.$data.program">
+									<router-link :href="program.source">
+										<p-badge class="primary" :icon="program.source.includes('.pdf') ? 'pdf' : 'link'">{{ width > 1024 ? program.value : 'Program' }}</p-badge>
+									</router-link>
+								</template>
+								<template v-if="cand.$program">
+									<template v-for="program in cand.$program">
+										<router-link :href="program.type === 1 ? program.source : null" :to="program.type > 1 ? link + '/kandidat/' + cand.id + '/volebni-program/' + program.id : null">
+											<p-badge>{{ width > 1024 && program.headline ? program.headline : 'Program' }}</p-badge>
+										</router-link>
+									</template>
+								</template>
+								<template v-if="cand.$priority && cand.$priority > 0">
+									<router-link :to="link + '/kandidat/' + cand.id + '/priority'">
+										<p-badge><p-lang :value="cand.$priority" :end="['', '1 priorita', '%% priority', '%% priorit']"></p-lang></p-badge>
+									</router-link>
+								</template>
+							</p-list-linear>
+						</div>
+					</template>	
 				</div>
 			</div>
 			<div class="smaller" v-if="cand.$data.about.length > 0">
