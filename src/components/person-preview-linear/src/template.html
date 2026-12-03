@@ -117,12 +117,12 @@
 								</template>
 								<span v-for="program in cand.$data.program">
 									<p-link :href="program.source">
-										<p-badge background="var(--grey)" class="primary" :icon="program.source.includes('.pdf') ? 'pdf' : 'link'">{{ program.value || 'Program' }}</p-badge>
+										<p-badge background="var(--greytone)" class="primary" :icon="program.source.includes('.pdf') ? 'pdf' : 'link'">{{ program.value || 'Program' }}</p-badge>
 									</p-link>
 								</span>
 								<span v-if="cand.$priority && cand.$priority > 0">
 									<router-link :to="link + '/kandidat/' + cand.id + '/priority'">
-										<p-badge background="var(--grey)"><p-lang :value="cand.$priority" :end="['', '1 priorita', '%% priority', '%% priorit']"></p-lang></p-badge>
+										<p-badge background="var(--greytone)"><p-lang :value="cand.$priority" :end="['', '1 priorita', '%% priority', '%% priorit']"></p-lang></p-badge>
 									</router-link>
 								</span>
 							</p-list-linear>

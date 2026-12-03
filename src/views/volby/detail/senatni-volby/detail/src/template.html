@@ -68,11 +68,6 @@
 			</p-area>
 		</p-block>
 	</template>
-	<template v-if="current.editace === 1">
-		<p-block headline="Přidat program" :hide="true" class="_mv-4 text-center">
-			<engagement-add-program :elections="current.id" :focus="obvod"></engagement-add-program>
-		</p-block>
-	</template>
 	<template v-if="current.status === 2 && current.id === 173 && media && media.list.find(x => x.focus == Number(obvod))" headline="Může vás také zajímat" :hide="true">
 		<p-area class="inline smallest">
 			<p-list-linear class="or">
@@ -102,21 +97,16 @@
 	</template>
 	<template v-if="current.status === 1">
 		<p-block headline="Předběžný přehled" :hide="true" class="mw60 ma">
-			<div class="p-offset reverse balanced">
-				<div>
-					<h2>Kandidáti</h2>
-				</div>
-				<div v-if="current.status === 1">
+			<p-box-group class="jcc">
 					<p-modal>
 						<template #init>
-							<p-box-badge color="var(--red)" class="smaller strong red">Předběžný přehled</p-box-badge>
+							<p-box-badge class="smaller strong red" icon="warning">Předběžný přehled</p-box-badge>
 						</template>
 						<template #content>
 							<p>Zde najdete přehled stran a kandidátů, kteří už nějakou formou oznámili záměr nebo odhodlání kandidovat. Kandidáti uvedeni s číslem již byli oznámeni na té pozici kandidátky, ostatní jsou řazeni dle abecedy a nemusí být součástí finální podoby kandidátky. Pořadí a složení se může měnit. Tento přehled bude nahrazen za oficiální přehled, který vydává Český statistický úřad, cca 45 dní před volbami.</p>
 						</template>
 					</p-modal>
-				</div>
-			</div>	
+			</p-box-group>
 			<div class="p-gap"></div>
 			<!-- <p-area> -->
 				<p-list class="_05 invisible">
@@ -133,18 +123,29 @@
 			<!-- </p-area> -->
 			 <div class="mt1">
 				<p-box-group class="jcc">
-					<p-modal>
+					<p-popup v-if="current.status === 1">
 							<template #init> 
 								<p-box>
-									<p-box-button icon="plus-green" class="green">Přidat kandidáta</p-box-button>
+									<p-box-button icon="plus-green" class="green">Kandidáta</p-box-button>
 								</p-box>
 							</template>
 							<template #content>
 								<div class="strong">Odkaz na článek</div>
 								<p>K přidání kandidáta stačí poslat odkaz na článek nebo status na sociální síti.</p>
-								<report-form part="Přidat kandidáta"></report-form>
+								<report-form part="Přidat kandidáta" :compact="1"></report-form>
 							</template>
-						</p-modal>
+						</p-popup>
+					<p-popup v-if="current.status < 3">
+							<template #init> 
+								<p-box>
+									<p-box-button icon="plus-green" class="green">Program</p-box-button>
+								</p-box>
+							</template>
+							<template #content>
+								<div class="strong smaller mb05">Odkaz na program nebo priority</div>
+								<report-form part="Přidat program"></report-form>
+							</template>
+						</p-popup>
 				</p-box-group>
 			 </div>
 		</p-block>
@@ -152,7 +153,7 @@
 	<p-block headline="Statistiky" v-if="current.status > 1" class="mw60 ma">
 		<candidate-stats tag="div" table="csu_senat_rk" :data="current.$kandidati" :cis="data.cis" :status="current.status" :simple="true" color="var(--blue)"></candidate-stats>
 	</p-block>
-	<p-block headline="Tip na výsledek" :hide="true" v-if="current.status < 3" class="mb4 mw40 ma">
+	<p-block headline="Tip na výsledek" :hide="true" v-if="current.status === 2" class="mb4 mw40 ma">
 		<p-area class="highlight shadow" icon="results" borderColor="var(--blue)">
 			<div class="p-offset reverse">
 				<div>
