@@ -509,7 +509,9 @@ export function logoByItem (item, data, _key, _canBeNull, _trySNK, _tryLocal, _i
       var key = keys[0];
 
       res = item.$data ? con(item.$data, 'logo') : null;
-      var s = data.cis.strany.find(x => x.VSTRANA === item[key]);
+      var s = data.cis.strany.find(x => x.VSTRANA == item[key]);
+
+      // console.log(item, key, s, data);
 
       if (!res && s) {
           res = con(s.$data, 'logo');
@@ -550,9 +552,9 @@ export function logoByItem (item, data, _key, _canBeNull, _trySNK, _tryLocal, _i
       // console.log(item, res, data, _key, keys, key, _canBeNull);
 
       if ((!res || res.includes('missing.png') || res.includes('nk.png') || res.includes('empty.png')) && (keys.length > 1 || !_canBeNull)) {
-        // console.log(item);
-          if ((_key || 'VSTRANA').split(',').length > 1) {
-              res = logoByItem(item, data, keys.splice(1,5), _canBeNull);
+        // console.log(item, keys);
+          if (keys.length > 1) {
+              res = logoByItem(item, data, keys.splice(1,5), _canBeNull, _trySNK, _tryLocal, _isHuman);
           } else {
               res = cdn + 'empty.png';   
           }
@@ -565,7 +567,7 @@ export function logoByItem (item, data, _key, _canBeNull, _trySNK, _tryLocal, _i
       res = cdn + 'empty.png';   
   }
 
-  // console.log(item.JMENO || item.NAZEV, _isHuman, item.KODZASTUP, item.VSTRANA, res);
+  // console.log(item.JMENO || item.NAZEV, _isHuman, item.KODZASTUP, item[key], res);
 
   if ((res.includes('empty') || res.includes('missing')) && item && item.JMENO) {
     res = cdn + 'nk.png';   

@@ -1,3 +1,6 @@
 <span class="p-badge" :style="{color, background}">
+	<template v-if="icon">
+		<p-icon :icon="icon" class="invert"></p-icon> 
+	</template>
 	<slot />
 </span>
