@@ -36,6 +36,7 @@ p, .truncated-content.p {
     margin-right: auto;
     margin-bottom: 3em;
     text-align: center;
+    text-wrap: balance;
   }
 
   .lead + &.lead {
@@ -171,6 +172,7 @@ label > input {
 
 h1, h2, h3, h4 {
   color: #000034;
+  text-wrap: balance;
 
   .dark & {
     color: #ccc;
@@ -202,4 +204,8 @@ h3.nom2 {
   html:not(.dark) {
     color: initial;
   }
+}
+
+.balanced {
+  text-wrap: balance;
 }

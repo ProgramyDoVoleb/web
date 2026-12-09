@@ -509,7 +509,7 @@ export function logoByItem (item, data, _key, _canBeNull, _trySNK, _tryLocal, _i
       var key = keys[0];
 
       res = item.$data ? con(item.$data, 'logo') : null;
-      var s = data.cis.strany.find(x => x.VSTRANA == item[key]);
+      var s = data.cis && data.cis.strany ? data.cis.strany.find(x => x.VSTRANA == item[key]) : null;
 
       // console.log(item, key, s, data);
 

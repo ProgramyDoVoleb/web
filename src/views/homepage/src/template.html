@@ -14,7 +14,7 @@
 					</div>
 
 					<p-loader :rule="el184">
-						<div v-if="el184">
+						<div v-if="el184" class="mb1">
 							<p-list class="mw50 ma invisible">
 								<div v-for="cand in sortBy(el184.list[0].$kandidati, 'PRIJMENI', null, true)">
 									<p-area class="highlight shadow">
@@ -24,10 +24,6 @@
 							</p-list>
 						</div>
 					</p-loader>
-
-					<p class="mt2 ma mw40 text-center">
-						Volby musí vyhlásit prezident, učiní tak do 30 dní od okamžiku, kdy mu rozhodnutí soudu doručí. Prezident avizoval, že by volby <strong>mohly být 8. a 9. ledna</strong>.
-					</p>
 
 					<p-box-group class="jcc">
 						<p-box to="/volby/senatni-volby/184/obvod/51">
@@ -44,82 +40,6 @@
 							</template>
 						</p-popup>
 					</p-box-group>
-				</p-block>
-
-				<p-block headline="Výsledky voleb '26" class="mw40 ma">
-					<p-grid class="_15">
-						<div>
-							<p-area class="highlight shadow" icon="komunalni-volby">
-								<div class="p-offset reverse">
-									<div>
-										<h4 class="mt0 mb0 blue">
-											<router-link to="/volby/komunalni-volby/176">Komunální volby</router-link>
-										</h4>
-										<div class="smallest">
-											Výsledky všech obcí
-										</div>
-									</div>
-									<div v-if="width < 10240">
-											<p-popup class="down">
-												<template #init>
-													<p-box>
-														<!-- <p-box-button>zast.</p-box-button> -->
-														<p-box-button icon="search"></p-box-button>
-													</p-box>
-												</template>
-												<template #content>
-													<strong>Vyhledat obec</strong>
-													<div class="mt1">
-														<search-town link="/volby/komunalni-volby/176/obec/"></search-town>
-													</div>
-												</template>
-											</p-popup>
-									</div>
-								</div>
-							</p-area>
-						</div>
-						<div>
-							<p-area class="highlight shadow" icon="senatni-volby">
-								<div class="p-offset reverse">
-									<div>
-										<h4 class="mt0 mb0">
-											<router-link to="/volby/senatni-volby/173">Senátní volby</router-link>
-										</h4>
-										<div class="smallest">
-											Všechny obvody
-										</div>
-									</div>
-									<div v-if="width < 10240">
-										<p-popup class="down">
-											<template #init>
-												<p-box>
-													<p-box-button>Obvod</p-box-button>
-												</p-box>
-											</template>
-											<template #content>
-												<strong>Vyberte obvod</strong>
-												<div class="mt1">
-													<p-columns class="_10 _r smaller">
-														<div v-for="obvod in enums.obvody.filter(x => x.id % 3 === 0)">
-															<div class="p-offset balanced">
-																<div class="smallest dimm">
-																	{{ obvod.id }}
-																</div>
-																<div>
-																	<router-link :to="'/volby/senatni-volby/173/obvod/' + obvod.id" class="strong">{{ obvod.name }}</router-link>
-																</div>
-															</div>
-														</div>
-													</p-columns>
-												</div>
-											</template>
-										</p-popup>
-									</div>
-								</div>
-							</p-area>
-						</div>
-					</p-grid>
-					
 				</p-block>
 
 				<p-block headline="Příští řádné volby">
@@ -248,6 +168,110 @@
 								</p-loader>
 							</p-block>
 			</p-block>
+
+			<p-block headline="Podpořte Programy" class="mw30 ma">
+						<p-area class="highlight shadow">
+							<div class="p-offset center">															
+								<div>
+									<p-image :src="cdn + 'img/fund/qr-fio-transparent.png'" width="10em"></p-image>
+								</div>									
+								<div>
+									<div class="strong">Přímá platba na transparentní účet</div>
+									<div class="strong"><p-link href="https://ib.fio.cz/ib/transparent?a=2502004588">2502004588/2010</p-link></div>
+									<div class="smaller">účet veden u FIO Banky</div>
+									<div class="p-line _05"></div>
+									<div class="smallest">
+										<p-list-linear class="or">
+											<span>
+												nebo na <p-link href="https://darujme.cz/programydovoleb">Darujme.cz</p-link>
+											</span>
+											<span>
+												<router-link to="/o-projektu/jak-podporit" class="is-span">Více informací</router-link>
+											</span>
+										</p-list-linear>
+										
+									</div>
+								</div>
+							</div>
+						</p-area>
+						<p class="smallest dimm text-center"><em>Programy</em> jsou neziskovka. Většina vybraných prostředků jde na kampaně před volbami, menší část na zaplacení serverů apod. Veškerá práce je dobrovolná, nikdo nedostává zaplaceno.</p>
+			</p-block>
+
+				<p-block headline="Výsledky voleb '26" class="mw40 ma">
+					<p-grid class="_15">
+						<div>
+							<p-area class="" icon="komunalni-volby">
+								<div class="p-offset reverse">
+									<div>
+										<h4 class="mt0 mb0 blue">
+											<router-link to="/volby/komunalni-volby/176">Komunální volby</router-link>
+										</h4>
+										<div class="smallest">
+											Výsledky všech obcí
+										</div>
+									</div>
+									<div v-if="width < 10240">
+											<p-popup class="down">
+												<template #init>
+													<p-box>
+														<!-- <p-box-button>zast.</p-box-button> -->
+														<p-box-button icon="search"></p-box-button>
+													</p-box>
+												</template>
+												<template #content>
+													<strong>Vyhledat obec</strong>
+													<div class="mt1">
+														<search-town link="/volby/komunalni-volby/176/obec/"></search-town>
+													</div>
+												</template>
+											</p-popup>
+									</div>
+								</div>
+							</p-area>
+						</div>
+						<div>
+							<p-area class="" icon="senatni-volby">
+								<div class="p-offset reverse">
+									<div>
+										<h4 class="mt0 mb0">
+											<router-link to="/volby/senatni-volby/173">Senátní volby</router-link>
+										</h4>
+										<div class="smallest">
+											Všechny obvody
+										</div>
+									</div>
+									<div v-if="width < 10240">
+										<p-popup class="down">
+											<template #init>
+												<p-box>
+													<p-box-button>Obvod</p-box-button>
+												</p-box>
+											</template>
+											<template #content>
+												<strong>Vyberte obvod</strong>
+												<div class="mt1">
+													<p-columns class="_10 _r smaller">
+														<div v-for="obvod in enums.obvody.filter(x => x.id % 3 === 0)">
+															<div class="p-offset balanced">
+																<div class="smallest dimm">
+																	{{ obvod.id }}
+																</div>
+																<div>
+																	<router-link :to="'/volby/senatni-volby/173/obvod/' + obvod.id" class="strong">{{ obvod.name }}</router-link>
+																</div>
+															</div>
+														</div>
+													</p-columns>
+												</div>
+											</template>
+										</p-popup>
+									</div>
+								</div>
+							</p-area>
+						</div>
+					</p-grid>
+					
+				</p-block>
 			
 			<p-block headline="Předvolební deník" anchor="Novinky" subheadline="novinky nejen z médií" :level="1" class="mw40 ma">
 				<p class="lead pb2">Kdo bude kandidovat, kdo zveřejnil program, jak probíhají jednání? Nejen to najdete v předvolebním přehledu, přehledně den po dni:</p>
@@ -256,7 +280,7 @@
 					<div><news-daily-item :datum="yesterday"></news-daily-item></div>
 					<template v-if="news">
 						<template v-for="item in news.list">
-							<div><news-daily-item :datum="yesterday" :prefetch="{list: [item]}"></news-daily-item></div>
+							<div><news-daily-item :datum="item"></news-daily-item></div>
 						</template>
 					</template>
 					<div v-else><p-loader :rule="news"></p-loader></div>
