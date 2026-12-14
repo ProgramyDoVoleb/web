@@ -1,96 +1,115 @@
 <div class="search-person">
-	<div class="smaller _lh">
-		<p-list-linear class="inline nebo">
-			<span>
-				<button class="inline" @click="toggleUpcoming" :class="{'green strong': filterTypes.find(x => x === 'UPCOMING')}">
-					Pouze nadcházející volby
-				</button>
-			</span>
-			<span>
-				<button class="inline" @click="toggleUpcoming" :class="{'green strong': !filterTypes.find(x => x === 'UPCOMING')}">
-					hledat i v minulosti
-				</button>
-			</span>
-		</p-list-linear>
-	</div>
-	<div class="smaller _lh" v-if="!filterTypes.find(x => x === 'UPCOMING')">
-		<p-list-linear class="or">
-			<span>
-				<button class="inline" @click="filter = ['EP', 'KV', 'KZ', 'PS', 'PREZ', 'SENAT']">Všechny</button>
-			</span>
-			<span v-for="(item, index) in filterOptions">
-				<button class="inline" @click="(filterTypes.find(x => x === item) ? filterTypes.splice(filterTypes.indexOf(item), 1) : filterTypes.push(item))" :class="{'green strong': filterTypes.find(x => x === item), dimm: filterTypes.find(x => x === 'UPCOMING')}">
-					{{ enums.elections.find(x => x.key === item).name }}
-				</button>
-			</span>
-		</p-list-linear>
-	</div>
-	<p class="smallest dimm" v-if="filterTypes.length === 6 && !filterTypes.find(x => x === 'UPCOMING')">
-		<p-label color="var(--red)">Vyhledávání v celé databázi může být pomalejší. Mějte prosím trpělivost.</p-label>
-	</p>
-	<div class="p-line"></div>
-	<p-grid class="p-grid">
-		<div><input type="text" v-model="query" placeholder="Napište příjmení"></div>
-		<div><input type="text" v-model="specify" placeholder="Nepovinně, napište jméno" class="secondary"></div>
-		<div>
-			<button @click="search" :disabled="progress || !query || query.length < 2" class="button-primary">Vyhledat</button>
-		</div>
-	</p-grid>
-	<div class="p-gap"></div>
-	<template v-if="profiles && query && query.length > 2 && profilesList.length > 0">
-		<p-area icon="person" class="inline">
-			<strong class="smaller">Nalezené historické profily:</strong>
-			<div class="mt025 smaller _lh2">
-				<p-list-linear class="or">
-					<span v-for="person in profilesList">
-						<router-link :to="'/lide/profil/' + person.id">{{ person.display }}</router-link>
-					</span>
-				</p-list-linear>
-			</div>
+	<div class="mw60 ma smallest">
+		<p-area>
+			<p-list class="_025">
+				<div class="_lh">
+					<p-list-linear class="inline nebo">
+						<span>
+							<button class="inline" @click="toggleUpcoming" :class="{'green strong': filterTypes.find(x => x === 'UPCOMING')}">
+								Pouze nadcházející volby
+							</button>
+						</span>
+						<span>
+							<button class="inline" @click="toggleUpcoming" :class="{'green strong': !filterTypes.find(x => x === 'UPCOMING')}">
+								hledat i v minulosti
+							</button>
+						</span>
+					</p-list-linear>
+				</div>
+				<div class="_lh" v-if="!filterTypes.find(x => x === 'UPCOMING')">
+					<p-list-linear class="or">
+						<span>
+							<button class="inline" @click="filter = ['EP', 'KV', 'KZ', 'PS', 'PREZ', 'SENAT']">Všechny</button>
+						</span>
+						<span v-for="(item, index) in filterOptions">
+							<button class="inline" @click="(filterTypes.find(x => x === item) ? filterTypes.splice(filterTypes.indexOf(item), 1) : filterTypes.push(item))" :class="{'green strong': filterTypes.find(x => x === item), dimm: filterTypes.find(x => x === 'UPCOMING')}">
+								{{ enums.elections.find(x => x.key === item).name }}
+							</button>
+						</span>
+					</p-list-linear>
+				</div>
+				<div class="dimm" v-if="filterTypes.length === 6 && !filterTypes.find(x => x === 'UPCOMING')">
+					<p-label color="var(--red)">Vyhledávání v celé databázi může být pomalejší. Mějte prosím trpělivost.</p-label>
+				</div>
+			</p-list>
 		</p-area>
-		<div class="p-gap _2"></div>
-	</template>
-	<p-loader :rule="!progress || results">
+	</div>
+	<div class="mv1 text-center">
+		<p-area class="inline highlight shadow">
+			<p-box-group class="jcc _nw">
+				<p-box>
+					<p-box-input class="ph025">
+						<input type="text" v-model="query" placeholder="Příjmení">
+					</p-box-input>
+					<p-box-input class="ph025">
+						<input type="text" v-model="specify" placeholder="jméno" class="secondary">
+					</p-box-input>
+				</p-box>
+				<p-box :click="() => search()">
+					<p-box-button :disabled="progress || !query || query.length < 2" class="primary" icon="search">
+						<!-- Vyhledat -->
+					</p-box-button>
+				</p-box>
+			</p-box-group>
+		</p-area>
+	</div>
+	<p class="smallest dimm text-center" v-if="profiles && query && query.length > 2 && profilesList.length > 0">
+		Nalezené historické profily:
+		<p-list-linear class="or">
+			<span v-for="person in profilesList">
+				<router-link :to="'/lide/profil/' + person.id">{{ person.display }}</router-link>
+			</span>
+		</p-list-linear>
+	</p>
+	<p-loader v-if="progress"></p-loader>
 		<div v-if="results">
+
 			<div class="strong mb1" v-if="filterByPerson">
-				<p-icon icon="filtr" size="1em"></p-icon>
-				<span class="smallest strong">
-					Filtrováno podle {{ filterByPerson.JMENO + ' ' + filterByPerson.PRIJMENI + ', ' + filterByPerson.VEK + ' let, ' + filterByPerson.BYDLISTEN }}. <button class="inline red" @click="filterByPerson = null">zrušit</button>
-				</span>
+				<p-area class="mw30 ma">
+					<p-icon icon="filtr"></p-icon>
+					<span class="smallest strong">
+						Osoby podobné {{ filterByPerson.JMENO + ' ' + filterByPerson.PRIJMENI + ', ' + filterByPerson.VEK + ' let, ' + filterByPerson.BYDLISTEN }}. <button class="inline red" @click="filterByPerson = null">zrušit</button>
+					</span>
+				</p-area>
 			</div>
 			<component :is="!!area ? 'p-area' : 'div'" height="2">
 				<template v-for="(election, index) in results">
-					<p-block class="_np" :hide="true" :headline="(election.datum ? election.datum.split('-')[0] : 'Budoucí') + ' - ' + enums.elections.find(x => x.key === election.typ).name.split(' ')[0] + ' ' + (election.radne === 0 ? '*' : '')" v-if="election.$kandidati.length > 0">
-						<p-collapsible :label="enums.elections.find(x => x.key === election.typ).name + ' ' + (election.radne === 0 ? '· mimořádné' : (election.datum ? election.datum.split('-')[0] : ''))" :status="election.datum && election.radne === 0 ? date(election.datum, 3) : election.cirka" :open="index < 3 || filterByPerson">
-							<div class="columns smaller">
+					<!-- <p-block class="_np pb0" :hide="true" :headline="(election.datum ? election.datum.split('-')[0] : 'Budoucí') + ' - ' + enums.elections.find(x => x.key === election.typ).name.split(' ')[0] + ' ' + (election.radne === 0 ? '*' : '')" v-if="election.$kandidati.length > 0"> -->
+						<p-collapsible class="strong" :logo="enums.elections.find(x => x.key === election.typ).hash" :label="enums.elections.find(x => x.key === election.typ).name + ' ' + (election.radne === 0 ? '· mimořádné' : (election.datum ? election.datum.split('-')[0] : ''))" :status="election.datum && election.radne === 0 ? date(election.datum, 3) : election.cirka" :open="index < 3 || filterByPerson">
+							<p-area class="highlight shadow reset">
+							<p-grid class="_15 _r _g1 _l">
 								<div v-for="(person, index2) in election.$kandidati.filter(x => filterByPerson ? relevantByAge(x, election, [filterByPerson]) : true)">
 									<div class="p-offset" :class="{'_profil': person.$profil.length > 0}">
 										<div v-if="profile.show">
-											<button class="inline green big" @click="profile.list.push(person)" :disabled="profile.list.find(x => x === person)"><span v-if="!profile.list.find(x => x === person)">&#9744;</span><span v-if="profile.list.find(x => x === person)">&#9745;</span></button>
+											<button class="inline green big" @click="profile.list.push(person)" :disabled="profile.list.find(x => x === person)"><p-icon :icon="profile.list.find(x => x === person) ? 'icon-check' : 'not-selected'"></p-icon></button>
 										</div>
 										<div>
 											<div class="p-offset reverse">
 												<div>
-													<router-link :to="'/volby/' + enums.elections.find(x => x.key === election.typ).hash + '/' + election.id + '/kandidat/' + person.id">
+													<router-link class="strong" :to="'/volby/' + enums.elections.find(x => x.key === election.typ).hash + '/' + election.id + '/kandidat/' + person.id" v-if="!profile.show">
 														{{ person.JMENO }} {{ person.PRIJMENI }}
 													</router-link>
-													<span class="dimm" v-if="person.KRZAST"> &middot; {{ list.cis.kraje.find(x => x.KRAJ === person.KRZAST).NAZEV }}</span>
-													<span class="dimm" v-if="person.KODZASTUP && list.cis.obce.find(x => x.NUM === person.KODZASTUP)"> &middot; {{ list.cis.obce.find(x => x.NUM === person.KODZASTUP).NAZEV }}</span>
-													<span class="dimm" v-if="person.OBVOD"> &middot; obvod {{ person.OBVOD }}</span>
-												</div>
-												<div v-if="!filterByPerson && !filterTypes.find(x => x === 'UPCOMING')">
-													
-													<button class="inline" @click="filterByPerson = person" title="filtrovat podle kandidáta"><span class="smallest dimm">filtrovat</span><p-icon icon="filtr" size="1em"></p-icon></button>
+													<button v-else class="inline" :disabled="profile.list.find(x => x === person)" @click="profile.list.push(person)">
+														{{ person.JMENO }} {{ person.PRIJMENI }}
+													</button>
+													<span class="dimm smaller" v-if="person.KRZAST"> &middot; {{ list.cis.kraje.find(x => x.KRAJ === person.KRZAST).NAZEV }}</span>
+													<span class="dimm smaller" v-if="person.KODZASTUP && list.cis.obce.find(x => x.NUM === person.KODZASTUP)"> &middot; {{ list.cis.obce.find(x => x.NUM === person.KODZASTUP).NAZEV }}</span>
+													<span class="dimm smaller" v-if="person.OBVOD"> &middot; obvod {{ person.OBVOD }}</span>
 												</div>
 											</div>											
-											<div class="smallest" v-if="person.$strana">
+											<div class="smallest mb05" v-if="person.$strana">
 												<router-link :to="'/volby/' + enums.elections.find(x => x.key === election.typ).hash + '/' + election.id + '/strana/' + person.$strana.id" class="is-span">
 													{{ person.$strana.NAZEV }}
 												</router-link>
+											</div>									
+											<div class="smallest mb05" v-if="person.NAZEV_VS">
+												<!-- <router-link :to="'/volby/' + enums.elections.find(x => x.key === election.typ).hash + '/' + election.id + '/strana/' + person.$strana.id" class="is-span"> -->
+													{{ person.NAZEV_VS }}
+												<!-- </router-link> -->
 											</div>
 											<div class="smallest" v-if="person.VEK || person.BYDLISTEN">{{ person.VEK }} let, <span :class="{'_suggested': filterByPerson && filterByPerson !== person && filterByPerson.BYDLISTEN === person.BYDLISTEN }">{{ person.BYDLISTEN }}</span></div>
 											<div class="smallest" v-if="person.POVOLANI">{{ person.POVOLANI }}</div>
-											<div class="smallest">
+											<div class="smallest" v-if="(person.PSTRANA && person.PSTRANA != 99) || (person.NSTRANA && person.NSTRANA != 80 && person.NSTRANA != 90 && person.NSTRANA != person.PSTRANA)">
 												<p-list-linear>
 													<li v-if="person.PSTRANA && person.PSTRANA != 99">
 													   <p-label :color="colorByItem(list.cis.volby.find(x => x.id === person.volby).$strany.find(x => x.VSTRANA === person.PSTRANA), list)">
@@ -104,16 +123,27 @@
 												  </li>
 												</p-list-linear>
 											</div>
-											<div class="strong smallest" v-if="person.$profil.length > 0">
-												<div class="p-gap_05"></div>
-												<router-link :to="'/lide/profil/' + person.$profil[0].profil" class="green">Historie</router-link>
+											<div class="smallest dimm mt075 text-right">
+												<p-list-linear class="inline or">
+													<span v-if="!filterByPerson && !filterTypes.find(x => x === 'UPCOMING')">														
+														<button class="inline" @click="filterByPerson = person" title="filtrovat podle kandidáta"><span class="dimm">podobní</span></button>
+													</span>
+													<span v-if="person.$profil.length > 0">
+														<router-link :to="'/lide/profil/' + person.$profil[0].profil" class="dimm">historie</router-link>
+													</span>
+												</p-list-linear>
 											</div>
+											<!-- <p-area class="smallest inline mt075" padding=".25em .75em" background="var(--blue11)"> -->
+												<!-- <p-icon icon="filtr" size=".85em"></p-icon>  -->
+												
+											<!-- </p-area> -->
 										</div>
 									</div>
 								</div>
-							</div>
+							</p-grid>
+							</p-area>
 						</p-collapsible>
-					</p-block>
+					<!-- </p-block> -->
 				</template>
 			</component>
 			<template v-if="!area && !filterTypes.find(x => x === 'UPCOMING')">
@@ -185,6 +215,5 @@
 				</div>
 			</template>
 		</div>
-	</p-loader>
-	<p v-if="profiles && !results" class="smaller dimm">Našeptávač hledá v historických profilech. Pokud chcete hledat libovolného kandidáta, ať v současných nebo minulých volbách, nezapomeňte kliknout na tlačítko "Vyhledat".</p>
+	<p class="dimm smallest text-center" v-if="profiles && !results">Našeptávač hledá v historických profilech. Pokud chcete hledat libovolného kandidáta, ať v současných nebo minulých volbách, nezapomeňte kliknout na tlačítko "Vyhledat".</p>
 </div>

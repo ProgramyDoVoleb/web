@@ -376,6 +376,9 @@ export default {
 			});
 		},
 		balanceComplex: function () {
+
+			// console.log('balance');
+
 			this.complex.parties.forEach((res, index) => {
 				var src = this.defined.data.parties[index];
 
@@ -384,12 +387,15 @@ export default {
 					var party = results2021.find(x => x.VSTRANA === src.hash);
 					var coef = coefs.find(x => x.VSTRANA === src.hash);
 
-					if (coef) {
-						for(var i = 0; i < 14; i++) {
-							res[i] = round(src.preRS * coef.coef[i], 2);
-						}
-						res[14] = src.preRS;
-					} else if (party) {
+					// console.log(src);
+
+					// if (coef) {
+					// 	for(var i = 0; i < 14; i++) {
+					// 		res[i] = round(src.preRS * coef.coef[i], 2);
+					// 	}
+					// 	res[14] = src.preRS;
+					// } else 
+					if (party) {
 						for(var i = 0; i < 14; i++) {
 							res[i] = round(src.preRS * party.regpct[i] / party.rs, 2);
 						}

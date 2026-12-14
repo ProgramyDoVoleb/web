@@ -61,7 +61,7 @@
 								<span class="_mandates-since" :class="indicator(mandates.find(x => x.hash === item.id).value, mandatesSince.find(x => x.hash === item.id).value)" v-if="mandatesSince.length > 0 && mandatesSince.find(x => x.hash === item.id) && mandates.find(x => x.hash === item.id).value !== mandatesSince.find(x => x.hash === item.id).value">{{ mandates.find(x => x.hash === item.id).value > mandatesSince.find(x => x.hash === item.id).value ? '+' : '' }}{{ mandates.find(x => x.hash === item.id).value - mandatesSince.find(x => x.hash === item.id).value }}</span>
 								<span v-if="mandatesSince.length > 0 && !mandatesSince.find(x => x.hash === item.id)" class="_mandates-since _blue">*</span>
 							</span>
-								<!-- <span class="_mandates-source" v-if="display[index + 1] && !display[index + 1].passed">‹   výpočet Programy</span> -->
+								<span class="_mandates-source" v-if="display[index + 1] && !display[index + 1].passed">‹   výpočet Programy</span>
 						</div>
 						<div class="_coal mv1" v-if="(about.cis.strany.find(x => x.VSTRANA === item.VSTRANA) || {}).$coalition">
 							<div v-for="member in (about.cis.strany.find(x => x.VSTRANA === item.VSTRANA) || {}).$coalition.filter(x => x.VSTRANA != 80)">
@@ -93,6 +93,9 @@
 					<br>
 					Srovnání s {{ about.poll.agency }} z {{ date(about.previous.datum) }}
 				</template>
+				<div v-if="about.poll.error" class="_footer_error">
+					{{ about.poll.error }}
+				</div>
 			</div>
 			<div class="_header" :class="'_header_' + url(about.poll.agency)">
 				<div class="_header-agency _quando">{{ about.poll.agency }}</div>

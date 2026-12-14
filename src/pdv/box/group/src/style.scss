@@ -12,6 +12,6 @@
   margin-right: 0;
 }
 
-.p-box-group:not(.p-box-group---nowrap) {
+.p-box-group:not(.p-box-group---nowrap):not(._nw) {
   flex-wrap: wrap;
 }

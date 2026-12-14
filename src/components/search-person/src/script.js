@@ -4,6 +4,7 @@ import { date, url } from '@/pdv/helpers';
 import { useEnums } from '@/stores/enums';
 import { colorByItem, logoByItem } from '@/pdv/helpers';
 import axios from 'axios';
+import { useNotifications } from '@/stores/notifications'
 
 function dia (str) {
 
@@ -120,7 +121,7 @@ export default {
 				finalArr = arr;
 			}
 			
-			return finalArr;
+			return finalArr.filter(x => x.$kandidati.length > 0);
 		},
 		profilesList: function () {
 			var arr = [];
@@ -144,6 +145,9 @@ export default {
 			this.dia = null;
 			this.list = null;
 
+			const notify = useNotifications();
+			var note = notify.add('Hledám kandidáta');
+
 			setTimeout(() => {
 				this.dia = dia(this.query.toLowerCase());
 				if (!this.dia) return null;
@@ -157,6 +161,8 @@ export default {
 					limit: this.filterTypes
 				}).then(response => {
 					this.progress = false;
+
+					notify.update(note, 'Hledání dokončeno', 'green');
 
 					if (response.data.code === 200) {
 						var d = response.data;
